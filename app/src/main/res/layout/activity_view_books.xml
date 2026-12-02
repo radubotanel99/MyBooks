@@ -114,6 +114,7 @@
 
                 <ImageView
                     style="@style/Lamplight.CircleButton.Icon"
+                    android:importantForAccessibility="no"
                     android:src="@drawable/ic_filter" />
 
                 <View

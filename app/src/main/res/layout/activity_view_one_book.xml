@@ -57,6 +57,7 @@
 
                     <ImageView
                         style="@style/Lamplight.CircleButton.Icon"
+                        android:importantForAccessibility="no"
                         android:src="@drawable/ic_back" />
                 </com.firstapp.app.views.GlassPanel>
 
@@ -68,6 +69,7 @@
 
                     <ImageView
                         style="@style/Lamplight.CircleButton.Icon"
+                        android:importantForAccessibility="no"
                         android:src="@drawable/ic_more" />
                 </com.firstapp.app.views.GlassPanel>
             </FrameLayout>

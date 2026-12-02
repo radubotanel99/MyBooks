@@ -294,7 +294,7 @@ public class ViewOneBookActivity extends AbstractActivity {
 
     private void showLendSheet() {
         BottomSheetDialog sheet = new BottomSheetDialog(this);
-        View view = getLayoutInflater().inflate(R.layout.sheet_lend, null);
+        View view = getLayoutInflater().inflate(R.layout.sheet_lend, new android.widget.FrameLayout(this), false);
         TextInputEditText input = view.findViewById(R.id.lend_input);
         Runnable save = () -> {
             String name = input.getText() == null ? "" : input.getText().toString().trim();

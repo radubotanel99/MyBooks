@@ -78,6 +78,7 @@
 
                     <ImageView
                         style="@style/Lamplight.CircleButton.Icon"
+                        android:importantForAccessibility="no"
                         android:src="@drawable/ic_search" />
                 </com.firstapp.app.views.GlassPanel>
             </LinearLayout>

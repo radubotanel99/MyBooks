@@ -50,7 +50,7 @@
         android:text="@string/library_lent_tag"
         android:textAppearance="@style/TextAppearance.Lamplight.Label.Bold"
         android:textColor="@color/lp_on_primary_button"
-        android:textSize="10sp"
+        android:textSize="11sp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/grid_cover"
         app:layout_constraintEnd_toStartOf="@id/grid_read"

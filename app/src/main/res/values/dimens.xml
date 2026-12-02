@@ -5,15 +5,11 @@
     <dimen name="lp_top_padding">12dp</dimen>
     <dimen name="lp_section_gap">22dp</dimen>
     <dimen name="lp_radius_card">22dp</dimen>
-    <dimen name="lp_radius_chip">18dp</dimen>
     <dimen name="lp_radius_nav">34dp</dimen>
-    <dimen name="lp_radius_circle">22dp</dimen>
-    <dimen name="lp_circle_button">44dp</dimen>
     <dimen name="lp_nav_height">68dp</dimen>
     <dimen name="lp_nav_side_margin">16dp</dimen>
     <dimen name="lp_nav_bottom_margin">22dp</dimen>
     <!-- Space kept free under scrolling content so the last item clears the floating nav bar. -->
     <dimen name="lp_nav_clearance">106dp</dimen>
     <dimen name="lp_scan_button">52dp</dimen>
-    <dimen name="lp_card_padding">18dp</dimen>
 </resources>

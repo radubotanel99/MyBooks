@@ -92,3 +92,43 @@ Decisions taken during implementation where SPEC.md was silent or left a choice.
   - **Library** → Shelves. **Backup**: Export / Import rows calling exactly the old `ZipExporter.exportToZip(this, "books", db.allBooks())` and `ZipImporter.openFilePicker()` / `onActivityResult`, with their own messages.
   - **Storage permission** is now requested when Export or Import is tapped instead of every time the screen opens; Settings is a main tab now, and the old behaviour would prompt on every visit.
   - **About**: "MyBooks · Version <BuildConfig.VERSION_NAME>" and the fonts line.
+
+## Phase 9: Dialogs, polish, cleanup
+
+- All dialogs go through `MaterialAlertDialogBuilder` with `ThemeOverlay.Lamplight.Dialog` (rounded, Cormorant title, accent buttons); no `android.app.AlertDialog` is left. The date picker uses the same overlay through `android:datePickerDialogTheme`.
+- **Consistency fixes found while testing**: Home's "% read" now rounds down like Stats (it showed 30% while Stats showed 29%); Cormorant titles, headings and shelf names use lining figures (`lnum`), because the font's default old-style figures made "101" look like "ioi".
+- **Removed (unused)**: the old PNG icons (add, delete, edit, filter, filterapplied, plus, scanner, search), the old JPEG backgrounds (book, book_adm, dashboard, just_back, logo, new_main, new_open, no_image, settings, settings1, stats, stats1; `new_open` and `book` live on as `bg_lamplight.jpg`), the downloadable Akaya Kanadaka / Aoboshi One fonts with `preloaded_fonts.xml`, `font_certs.xml` and the manifest meta-data, the unused `cormorant.xml` / `manrope.xml` family files, and the empty `OnRefreshListener` interface. The old `MainActivity` screen (no longer the launcher) now uses `bg_lamplight` as its background; otherwise it is untouched.
+- **Lint**: went from 84 issues to 1 error and 56 warnings. I fixed the warnings in redesign code: decorative icons marked `importantForAccessibility="no"` (their buttons carry the description), plurals for the two count descriptions, unused new resources, 11sp minimum text, inflate parent, baseline alignment, an obsolete SDK check.
+  - **Remaining error: `ExpiredTargetSdkVersion`** (targetSdk 31 < 33). It was already there before the redesign. I did not raise targetSdk: that changes storage-permission behaviour for import/export, which is outside a UI redesign.
+  - Remaining warnings are older code (default-locale `toLowerCase` in import/lookup, unclosed cursors in the managers, launcher icon, `MainActivity`, outdated dependency versions) or deliberate (FrameLayout roots, nav items as icon+label pairs).
+- `installDebug` ran on the connected emulator; every tab, the detail screen, the add/edit form, the sheets and the theme switch were checked in light and dark, with no crashes in the log.
+
+## Library versions
+
+| Library | Version | Why |
+|---|---|---|
+| `com.github.Dimezis:BlurView` (JitPack) | `version-4.0.0` | real-time blur behind the glass panels (nav bar, cards, buttons) on every API level |
+| `androidx.palette:palette` | 1.0.0 | dominant colour of a cover for the detail screen's backdrop |
+| `androidx.recyclerview:recyclerview` | 1.3.2 | Library grid and Home's recent covers (`ListAdapter` / `DiffUtil`) |
+| `com.google.android.material:material` | 1.9.0 (unchanged) | chips, text fields, sheets, dialogs |
+| Cormorant Garamond (static TTFs, CatharsisFonts/Cormorant) | Medium, Medium Italic, SemiBold | display and headings; SIL OFL, licence in `assets/licenses/` |
+| Manrope (static TTFs, davelab6/manrope) | Regular, Medium, SemiBold, Bold | body and labels; SIL OFL, licence in `assets/licenses/` |
+
+Removed: `com.github.blackfizz:eazegraph`, `com.nineoldandroids:library`. `androidx.core` was not bumped (a newer version pulled in duplicate Kotlin stdlib classes).
+
+## What could not be done (or was left out on purpose)
+
+- **Renaming shelves**: there is no rename in the data layer, and the spec only allows read-only additions; the shelf menu offers Delete only.
+- **targetSdk 33** (the lint error above): left as is.
+- **The "scanning a book you already own" problem** in CLAUDE.md is unchanged: it belongs to the data/lookup layer.
+- `startActivityForResult` is still used for the cover picker and the import picker (deprecated but working), to keep the existing import logic unchanged.
+- `MainActivity` (no longer reachable from the UI) was only given the new background.
+
+## How to swap the background photos
+
+Replace these two files with your own photos (JPEG, portrait, at least 1080×1920):
+
+- `app/src/main/res/drawable/bg_lamplight.jpg`: the **light** theme photo
+- `app/src/main/res/drawable-night/bg_lamplight.jpg`: the **dark** theme photo
+
+Keep the file name. Home shows the photo sharp under a scrim; Stats crops it around its upper part; Library, Shelves, Settings and the add/edit form show it blurred. Text always sits on a scrim or a glass panel, but a calm area near the top of the photo works best behind the big titles. Rebuild and run; nothing else needs to change.

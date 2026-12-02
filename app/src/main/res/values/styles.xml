@@ -4,6 +4,7 @@
 
     <!-- Screen titles: Cormorant Garamond Medium Italic. Sizes 40–46sp are set per screen. -->
     <style name="TextAppearance.Lamplight.Display" parent="TextAppearance.AppCompat">
+        <item name="android:fontFeatureSettings">lnum</item>
         <item name="android:fontFamily">@font/cormorant_garamond_medium_italic</item>
         <item name="fontFamily">@font/cormorant_garamond_medium_italic</item>
         <item name="android:textSize">40sp</item>
@@ -12,6 +13,7 @@
 
     <!-- Book title on the detail screen. -->
     <style name="TextAppearance.Lamplight.Title" parent="TextAppearance.AppCompat">
+        <item name="android:fontFeatureSettings">lnum</item>
         <item name="android:fontFamily">@font/cormorant_garamond_medium</item>
         <item name="fontFamily">@font/cormorant_garamond_medium</item>
         <item name="android:textSize">34sp</item>
@@ -20,6 +22,7 @@
 
     <!-- Section titles ("Recently added", "About", "By shelf"). -->
     <style name="TextAppearance.Lamplight.Section" parent="TextAppearance.AppCompat">
+        <item name="android:fontFeatureSettings">lnum</item>
         <item name="android:fontFamily">@font/cormorant_garamond_medium</item>
         <item name="fontFamily">@font/cormorant_garamond_medium</item>
         <item name="android:textSize">26sp</item>
@@ -234,12 +237,6 @@
     </style>
 
     <!-- Screen title. -->
-    <style name="Lamplight.ScreenTitle" parent="">
-        <item name="android:textAppearance">@style/TextAppearance.Lamplight.Display</item>
-        <item name="android:includeFontPadding">false</item>
-        <item name="android:maxLines">1</item>
-        <item name="android:ellipsize">end</item>
-    </style>
 
     <!-- 44dp glass circle icon button (back, search, more). -->
     <style name="Lamplight.CircleButton" parent="">

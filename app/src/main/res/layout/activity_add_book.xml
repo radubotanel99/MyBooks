@@ -41,6 +41,7 @@
 
                     <ImageView
                         style="@style/Lamplight.CircleButton.Icon"
+                        android:importantForAccessibility="no"
                         android:src="@drawable/ic_back" />
                 </com.firstapp.app.views.GlassPanel>
 
@@ -185,6 +186,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
                 <com.google.android.material.textfield.TextInputLayout

@@ -147,14 +147,20 @@
     <string name="stats_lent_out">Lent out</string>
     <string name="stats_ebooks">eBooks</string>
     <string name="stats_by_shelf">By shelf</string>
-    <string name="stats_ring_description">%1$d of %2$d books read, %3$d percent</string>
+    <plurals name="stats_ring_description">
+        <item quantity="one">%1$d of %2$d book read, %3$d percent</item>
+        <item quantity="other">%1$d of %2$d books read, %3$d percent</item>
+    </plurals>
     <string name="stats_no_shelves">No shelves yet.</string>
 
     <!-- Shelves (categories) -->
     <string name="shelves_title">Shelves</string>
     <string name="shelves_new">New shelf</string>
     <string name="shelves_empty">No shelves yet. Add your first one.</string>
-    <string name="shelf_count_description">%1$s, %2$d books</string>
+    <plurals name="shelf_count_description">
+        <item quantity="one">%1$s, %2$d book</item>
+        <item quantity="other">%1$s, %2$d books</item>
+    </plurals>
     <string name="shelf_actions">Shelf actions</string>
     <string name="shelf_delete_title">Delete category</string>
     <string name="shelf_delete_message">Are you sure you want to delete the %1$s category?</string>

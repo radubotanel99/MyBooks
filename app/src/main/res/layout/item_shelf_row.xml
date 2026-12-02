@@ -26,6 +26,7 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:fontFamily="@font/cormorant_garamond_medium"
+            android:fontFeatureSettings="lnum"
             android:maxLines="2"
             android:paddingTop="8dp"
             android:paddingBottom="8dp"

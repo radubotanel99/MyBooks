@@ -99,7 +99,7 @@ public class AdministrationActivity extends AbstractActivity {
         int read = db.getBooksReadNumber();
         int lent = db.getBooksLentNumber();
         int waiting = Math.max(0, total - read);
-        int percent = Math.round(read * 100f / total);
+        int percent = (read * 100) / total; // rounded down, like Stats
 
         totalTxt.setText(String.valueOf(total));
         percentTxt.setText(getString(R.string.home_percent_read, percent));
@@ -142,7 +142,7 @@ public class AdministrationActivity extends AbstractActivity {
             text.setSpan(new ForegroundColorSpan(ContextCompat.getColor(this, R.color.lp_accent)),
                     start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             chip.setText(text);
-            chip.setContentDescription(getString(R.string.shelf_count_description, name, entry.getValue()));
+            chip.setContentDescription(getResources().getQuantityString(R.plurals.shelf_count_description, entry.getValue(), name, entry.getValue()));
             chip.setOnClickListener(v -> BookIntents.openLibrary(this, name, false));
             shelvesGroup.addView(chip);
             shown++;

@@ -59,7 +59,7 @@ public class ViewCategoriesActivity extends AbstractActivity {
             View row = card.findViewById(R.id.shelf_row);
             ((TextView) card.findViewById(R.id.shelf_name)).setText(name);
             ((TextView) card.findViewById(R.id.shelf_count)).setText(String.valueOf(count));
-            row.setContentDescription(getString(R.string.shelf_count_description, name, count));
+            row.setContentDescription(getResources().getQuantityString(R.plurals.shelf_count_description, count, name, count));
             row.setOnClickListener(v -> BookIntents.openLibrary(this, name, false));
             View more = card.findViewById(R.id.shelf_more);
             more.setOnClickListener(v -> showShelfMenu(more, name));

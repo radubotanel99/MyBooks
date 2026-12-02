@@ -62,7 +62,7 @@ public class StatsActivity extends AbstractActivity {
         int percent = booksNumber > 0 ? (readBooks * 100) / booksNumber : 0;
         ring.setProgress(percent / 100f, !ringAnimated);
         ringAnimated = true;
-        ring.setContentDescription(getString(R.string.stats_ring_description, readBooks, booksNumber, percent));
+        ring.setContentDescription(getResources().getQuantityString(R.plurals.stats_ring_description, booksNumber, readBooks, booksNumber, percent));
 
         bindShelves();
     }
@@ -94,7 +94,7 @@ public class StatsActivity extends AbstractActivity {
             ((LinearLayout.LayoutParams) bar.getLayoutParams()).weight = barWeight;
             ((LinearLayout.LayoutParams) rest.getLayoutParams()).weight = Math.max(0f, max - barWeight);
             if (max == 0) ((LinearLayout.LayoutParams) rest.getLayoutParams()).weight = 1f;
-            row.setContentDescription(getString(R.string.shelf_count_description, e.getKey(), count));
+            row.setContentDescription(getResources().getQuantityString(R.plurals.shelf_count_description, count, e.getKey(), count));
             container.addView(row);
             row.setPadding(0, dp(4), 0, dp(4));
         }

@@ -17,8 +17,6 @@
     <color name="lp_danger_container">#59781E19</color>
     <color name="lp_danger_stroke">#59FF968C</color>
 
-    <color name="lp_scrim_clear">#260C0805</color>
-    <color name="lp_scrim_mid">#C70C0805</color>
     <color name="lp_bg_overlay">#730E0906</color>
     <color name="lp_backdrop_wash">#EB0E0906</color>
     <color name="lp_backdrop_wash_clear">#000E0906</color>

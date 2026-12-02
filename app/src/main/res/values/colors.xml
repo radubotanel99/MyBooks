@@ -18,8 +18,6 @@
     <color name="lp_danger_stroke">#599B2C1C</color>
 
     <!-- Derived helpers (not part of the token table, built from it) -->
-    <color name="lp_scrim_clear">#00FAF6EF</color>
-    <color name="lp_scrim_mid">#EBFAF6EF</color>
     <color name="lp_bg_overlay">#9EFAF6EF</color>
     <color name="lp_backdrop_wash">#F0F6F3ED</color>
     <color name="lp_backdrop_wash_clear">#00F6F3ED</color>

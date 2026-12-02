@@ -15,6 +15,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:baselineAligned="false"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="6dp"
@@ -27,6 +28,7 @@
             <ImageView
                 android:id="@+id/nav_home_icon"
                 style="@style/Lamplight.NavIcon"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_home" />
 
             <TextView
@@ -42,6 +44,7 @@
             <ImageView
                 android:id="@+id/nav_library_icon"
                 style="@style/Lamplight.NavIcon"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_library" />
 
             <TextView
@@ -83,6 +86,7 @@
             <ImageView
                 android:id="@+id/nav_stats_icon"
                 style="@style/Lamplight.NavIcon"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_stats" />
 
             <TextView
@@ -98,6 +102,7 @@
             <ImageView
                 android:id="@+id/nav_more_icon"
                 style="@style/Lamplight.NavIcon"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_settings" />
 
             <TextView
