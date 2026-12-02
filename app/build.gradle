@@ -23,6 +23,8 @@ android {
         }
         buildConfigField "String", "GOOGLE_BOOKS_API_KEY",
                 "\"${localProps.getProperty('GOOGLE_BOOKS_API_KEY', '').trim()}\""
+        buildConfigField "String", "TAVILY_API_KEY",
+                "\"${localProps.getProperty('TAVILY_API_KEY', '').trim()}\""
     }
 
     buildTypes {
