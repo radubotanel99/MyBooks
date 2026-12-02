@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lamplight design tokens, dark mode. -->
+<resources>
+    <color name="lp_background">#120C08</color>
+    <color name="lp_on_background">#F5ECDD</color>
+    <color name="lp_on_background_muted">#C9B9A1</color>
+    <color name="lp_accent">#E8B86D</color>
+    <color name="lp_accent_fill">#E8B86D</color>
+    <color name="lp_primary_button">#E8B86D</color>
+    <color name="lp_on_primary_button">#2A1C10</color>
+    <color name="lp_glass">#6B1C140E</color>
+    <color name="lp_glass_stroke">#24FFECD2</color>
+    <color name="lp_glass_track">#29FFECD2</color>
+    <color name="lp_scrim_top">#590C0805</color>
+    <color name="lp_scrim_bottom">#F20A0704</color>
+    <color name="lp_danger">#FFC9C2</color>
+    <color name="lp_danger_container">#59781E19</color>
+    <color name="lp_danger_stroke">#59FF968C</color>
+
+    <color name="lp_scrim_clear">#260C0805</color>
+    <color name="lp_scrim_mid">#C70C0805</color>
+    <color name="lp_bg_overlay">#730E0906</color>
+    <color name="lp_backdrop_wash">#EB0E0906</color>
+    <color name="lp_cover_shadow">#8C000000</color>
+    <color name="lp_sheet_handle">#40C9B9A1</color>
+</resources>

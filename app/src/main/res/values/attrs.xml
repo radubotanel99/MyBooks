@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="GlassPanel">
+        <!-- Corner radius of the panel (22dp cards, 18dp chips/tiles, 34dp nav bar, 22dp circle buttons). -->
+        <attr name="glassCornerRadius" format="dimension" />
+        <!--
+            true: live blur of the screen's photo (needs a BlurTarget with id blur_target in the same
+            window). false: the lighter variant, glass fill + border only, for small/repeated items.
+        -->
+        <attr name="glassBlur" format="boolean" />
+        <!-- Soft drop shadow under the panel (light mode only; dark glass has none). -->
+        <attr name="glassShadow" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="BookCoverView">
+        <!-- Shadow strength: "normal" for grids, "strong" for the detail screen's big cover. -->
+        <attr name="coverShadow" format="enum">
+            <enum name="normal" value="0" />
+            <enum name="strong" value="1" />
+            <enum name="none" value="2" />
+        </attr>
+        <!-- Base size of the placeholder title, scaled down for long titles. -->
+        <attr name="coverTitleSize" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="RingProgressView">
+        <attr name="ringStrokeWidth" format="dimension" />
+    </declare-styleable>
+</resources>

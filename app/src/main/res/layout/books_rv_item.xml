@@ -7,14 +7,14 @@
     android:layout_margin="5dp"
     android:elevation="8dp"
     app:cardCornerRadius="4dp"
-    app:cardBackgroundColor="@color/second_gray">
+    app:cardBackgroundColor="@color/lp_background">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="3dp"
         android:orientation="horizontal"
-        android:background="@color/second_gray"
+        android:background="@color/lp_background"
         >
 
         <!-- Left Side: Photo -->
@@ -42,7 +42,7 @@
                 android:layout_height="wrap_content"
                 android:padding="3dp"
                 android:text="Title"
-                android:textColor="@color/black"
+                android:textColor="@color/lp_on_background"
                 android:textStyle="bold"
                 android:textSize="15sp"
                 />
@@ -53,7 +53,7 @@
                 android:layout_height="wrap_content"
                 android:padding="3dp"
                 android:text="Author"
-                android:textColor="@color/black"
+                android:textColor="@color/lp_on_background"
                 android:textSize="15sp"
                 />
 
@@ -63,7 +63,7 @@
                 android:layout_height="wrap_content"
                 android:padding="3dp"
                 android:text="Category"
-                android:textColor="@color/black"
+                android:textColor="@color/lp_on_background"
                 android:textSize="15sp"
                 />
 

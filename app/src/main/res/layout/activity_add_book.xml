@@ -87,7 +87,7 @@
                 android:layout_height="wrap_content"
                 android:text="JAN 01 2020"
                 android:textSize="15sp"
-                android:textColor="@color/black"
+                android:textColor="@color/lp_on_background"
                 style="?android:spinnerStyle"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"

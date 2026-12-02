@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The BlurTarget holding a screen's background photo; GlassPanels blur what it draws. -->
+    <item name="blur_target" type="id" />
+    <!-- View tag key: a view's padding/margins before system-bar insets were added. -->
+    <item name="lp_inset_original" type="id" />
+</resources>
