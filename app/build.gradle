@@ -44,6 +44,8 @@ dependencies {
     // For Card view
     implementation 'androidx.cardview:cardview:1.0.0'
 
+    implementation 'org.jsoup:jsoup:1.17.2'
+
     // Chart and graph library
 
     implementation 'com.nineoldandroids:library:2.4.0'

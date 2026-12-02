@@ -112,13 +112,13 @@ public class CSVReaderHelper {
                         newBook.setPages(Integer.parseInt(data));
                         break;
                     case "isdigital":
-                        newBook.setDigital(Boolean.parseBoolean(data));
+                        newBook.setDigital("1".equals(data));
                         break;
                     case "islent":
-                        newBook.setLent(Boolean.parseBoolean(data));
+                        newBook.setLent("1".equals(data));
                         break;
                     case "isread":
-                        newBook.setRead(Boolean.parseBoolean(data));
+                        newBook.setRead("1".equals(data));
                         break;
                     default:
                         break;

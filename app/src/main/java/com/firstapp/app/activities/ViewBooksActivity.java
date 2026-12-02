@@ -26,33 +26,19 @@ import android.widget.PopupWindow;
 import android.widget.Spinner;
 import android.widget.Toast;
 
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonObjectRequest;
-import com.android.volley.toolbox.Volley;
 import com.firstapp.app.R;
 import com.firstapp.app.database.Database;
 import com.firstapp.app.helperclasses.CaptureAct;
 import com.firstapp.app.helperclasses.FilterListener;
-import com.firstapp.app.helperclasses.GoogleAPIRequest;
-import com.firstapp.app.helperclasses.ImageDownloaderTask;
-import com.firstapp.app.objects.Author;
+import com.firstapp.app.helperclasses.lookup.BookLookupCallback;
+import com.firstapp.app.helperclasses.lookup.BookLookupOrchestrator;
 import com.firstapp.app.objects.Book;
 import com.firstapp.app.views.BookView;
 import com.firstapp.app.views.FilterBottomSheet;
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 public class ViewBooksActivity extends AbstractActivity implements FilterListener {
 
@@ -61,7 +47,7 @@ public class ViewBooksActivity extends AbstractActivity implements FilterListene
     private BookView bookView;
     private RecyclerView booksRV;
     private ImageButton addBookButton, scanBtn, filterButton;
-    private GoogleAPIRequest request = new GoogleAPIRequest(ViewBooksActivity.this);
+    private BookLookupOrchestrator lookupOrchestrator;
     private EditText searchEditText;
 
     private boolean authorFilterIsChecked, categoryFilterIsChecked, readFilterIsChecked, lentFilterIsChecked,
@@ -75,6 +61,7 @@ public class ViewBooksActivity extends AbstractActivity implements FilterListene
 
         booksArrayList = new ArrayList<>();
         db = new Database(ViewBooksActivity.this);
+        lookupOrchestrator = new BookLookupOrchestrator(this);
         booksArrayList = db.allBooks();
         bookView = new BookView(booksArrayList, ViewBooksActivity.this);
         booksRV = findViewById(R.id.idRVBooks);
@@ -153,9 +140,23 @@ public class ViewBooksActivity extends AbstractActivity implements FilterListene
     }
 
     ActivityResultLauncher<ScanOptions> barLauncher = registerForActivityResult(new ScanContract(), result -> {
-        if (result.getContents() != null) {
-            request.getBookInfo(result.getContents());
-        }
+        if (result.getContents() == null) return;
+        lookupOrchestrator.lookup(result.getContents(), new BookLookupCallback() {
+            @Override
+            public void onBookFound(Book book) {
+                Intent intent = new Intent(ViewBooksActivity.this, AddBookActivity.class);
+                intent.putExtra("BOOK_TO_EDIT", book);
+                startActivity(intent);
+            }
+
+            @Override
+            public void onNotFound() {
+                new AlertDialog.Builder(ViewBooksActivity.this)
+                        .setMessage("Sorry, we didn't find a book with that ISBN. You have to add the book manually.")
+                        .setPositiveButton("OK", null)
+                        .show();
+            }
+        });
     });
 
     @Override
