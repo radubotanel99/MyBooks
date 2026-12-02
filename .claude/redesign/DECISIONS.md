@@ -60,3 +60,15 @@ Decisions taken during implementation where SPEC.md was silent or left a choice.
 - **About** is hidden when there is no description; it is clamped to 4 lines with a "More" / "Less" toggle that only appears when the text is actually cut.
 - **Backdrop**: cover decoded small (200px on API 31+, 60px + stack blur below), blurred like the Library, then a ColorMatrix (dark: brightness .5, saturation .6; light: brightness 1.1, saturation .5) as in the mockups. The radial tint uses the cover's Palette dominant colour (darkened in dark mode, mixed 72% with white in light mode) fading into `lp_backdrop_wash`; without a cover the placeholder colour is used.
 - **Pinned Edit / Delete** sit on a short gradient fade (`bg_bottom_fade`) so scrolled text doesn't run into them.
+
+## Phase 6: Add / Edit book
+
+- **Save logic is untouched**: same `isInputInvalid` checks and messages, the same `getDuplicate(title, author, publisher, pages)` check on add, the same `addNewBook` / `updateBook` calls and the same `applyPickedCover` → `CoverStore` flow (the picked bitmap is now kept in a field instead of being read back from the ImageView). A scanned book (id 0) still goes through `addBook()`, as CLAUDE.md describes. Pages/copies left empty still become 1, as before.
+- **After saving**: adding still returns to Home (now with CLEAR_TOP instead of stacking a new Home); editing now just closes the form, back to the detail screen, which reloads the book. Before, an edit also jumped to Home.
+- **Header**: back circle, "New book" / "Edit book" (a scanned book counts as new) and a small Save pill; a full-width Save sits at the end of the form too. Both run the same save.
+- **Shelf** is an exposed dropdown listing the shelves plus a last "New shelf…" item in the accent colour. That item opens `AddCategorySheet` (same validation and messages as the old `AddCategoryActivity`); on success the list is refreshed and the new shelf selected. No shelf chosen = the old "Please enter category!" (internally still `SELECT_CATEGORY`).
+- **Published date** keeps the old stored format ("DEC 2 2026", today by default for new books); the picker is now the themed Material date dialog instead of `THEME_HOLO_LIGHT`.
+- **Cover**: 120×180 `BookCoverView` with the strong shadow; without a cover it shows the placeholder, which follows the typed title/author. Tapping the cover or "Change cover" opens the same image chooser.
+- **Read / eBook / Lent** are toggle chips; Lent reveals the "Lent to" field (clearing it when switched off, as the checkbox did).
+- **Scan banner**: when opened from a scan (`ScanFlow.EXTRA_FROM_SCAN`), a glass banner says "Details filled from the ISBN. Check them and save."
+- Bottom-sheet buttons got an explicit `Widget.Lamplight.Button` style: inside a `BottomSheetDialogFragment` the theme's default button style was not applied.

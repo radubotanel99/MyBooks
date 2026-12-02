@@ -1,173 +1,311 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<!-- Add / edit a book (mockups: A-Add.dc.html dark, AL-Add.dc.html light). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:background="@drawable/just_back"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    tools:context=".activities.AddBookActivity">
 
-    <LinearLayout
+    <include layout="@layout/view_blurred_background" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/add_scroll"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingTop="16dp"
-        tools:context=".activities.MainActivity">
-
-        <EditText
-            android:id="@+id/idEdtTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:hint="Enter book title" />
-
-        <EditText
-            android:id="@+id/idEdtAuthor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:hint="Enter author" />
-
-        <Spinner
-            android:id="@+id/idSpnCategory"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp" />
-
-        <ImageView
-            android:id="@+id/bookImage"
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:scaleType="centerCrop"
-            app:layout_constraintTop_toBottomOf="@id/idSpnCategory"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="16dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp" />
-
-        <Button
-            android:id="@+id/uploadImageButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Upload Image"
-            app:layout_constraintTop_toBottomOf="@id/bookImage"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp" />
-
-        <EditText
-            android:id="@+id/idEdtDescription"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:hint="Enter description"
-            android:minLines="5"
-            android:maxLines="6"
-            android:isScrollContainer="true"
-            android:inputType="textMultiLine" />
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:orientation="horizontal">
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/lp_screen_padding"
+            android:paddingTop="8dp"
+            android:paddingEnd="@dimen/lp_screen_padding"
+            android:paddingBottom="28dp"
+            android:tag="inset_both">
 
-            <EditText
-                android:id="@+id/idEdtPublisher"
-                android:layout_width="0dp"
+            <!-- Header: back · title · Save -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="Enter publisher" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/datePickerButton"
-                android:layout_width="200dp"
+                <com.firstapp.app.views.GlassPanel
+                    android:id="@+id/add_back"
+                    style="@style/Lamplight.CircleButton"
+                    android:contentDescription="@string/action_back">
+
+                    <ImageView
+                        style="@style/Lamplight.CircleButton.Icon"
+                        android:src="@drawable/ic_back" />
+                </com.firstapp.app.views.GlassPanel>
+
+                <TextView
+                    android:id="@+id/add_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/add_book_title_new"
+                    android:textAppearance="@style/TextAppearance.Lamplight.Section" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/add_save_top"
+                    style="@style/Widget.Lamplight.Button.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_save" />
+            </LinearLayout>
+
+            <!-- Shown after a barcode scan -->
+            <com.firstapp.app.views.GlassPanel
+                android:id="@+id/add_scan_banner"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="JAN 01 2020"
-                android:textSize="15sp"
-                android:textColor="@color/lp_on_background"
-                style="?android:spinnerStyle"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/textView"
-                android:layout_marginTop="0dp"
-                android:onClick="openDatePicker"/>
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                app:glassCornerRadius="16dp">
 
-        </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:orientation="horizontal">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_info"
+                        app:tint="@color/lp_accent" />
 
-            <EditText
-                android:id="@+id/idEdtCopies"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="Enter nr of copies"
-                android:inputType="number"
-                android:text="1" />
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/add_book_from_scan"
+                        android:textAppearance="@style/TextAppearance.Lamplight.Body"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.firstapp.app.views.GlassPanel>
 
-            <EditText
-                android:id="@+id/idEdtNumberOfPages"
-                android:layout_width="200dp"
-                android:layout_height="wrap_content"
-                android:hint="Enter number of pages"
-                android:inputType="number" />
+            <!-- Cover -->
+            <com.firstapp.app.views.BookCoverView
+                android:id="@+id/bookImage"
+                android:layout_width="120dp"
+                android:layout_height="180dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="22dp"
+                android:contentDescription="@string/add_book_change_cover"
+                android:foreground="@drawable/ripple_rounded"
+                app:coverShadow="strong"
+                app:coverTitleSize="18sp" />
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:orientation="horizontal">
-
-            <CheckBox
-                android:id="@+id/idChkLent"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/uploadImageButton"
+                style="@style/Widget.Lamplight.Button.Glass.Small"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:text="Lent" />
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="18dp"
+                android:text="@string/add_book_change_cover"
+                app:icon="@drawable/ic_image"
+                app:iconGravity="textStart"
+                app:iconSize="18dp" />
 
-            <CheckBox
-                android:id="@+id/idChkDigital"
+            <!-- Fields -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:hint="@string/field_title">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/idEdtTitle"
+                    style="@style/Lamplight.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/field_author">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/idEdtAuthor"
+                    style="@style/Lamplight.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName|textCapWords" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/idSpnCategoryLayout"
+                style="@style/Widget.Lamplight.TextInput.Dropdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/field_shelf">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/idSpnCategory"
+                    style="@style/Lamplight.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/field_publisher">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/idEdtPublisher"
+                    style="@style/Lamplight.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1.8"
+                    android:hint="@string/field_published_date"
+                    app:endIconDrawable="@drawable/ic_calendar"
+                    app:endIconMode="custom">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/datePickerButton"
+                        style="@style/Lamplight.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:cursorVisible="false"
+                        android:focusable="false"
+                        android:maxLines="1"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:hint="@string/field_pages">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/idEdtNumberOfPages"
+                        style="@style/Lamplight.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/field_copies">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/idEdtCopies"
+                        style="@style/Lamplight.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/field_description">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/idEdtDescription"
+                    style="@style/Lamplight.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLines="10"
+                    android:minLines="4" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Status -->
+            <com.google.android.material.chip.ChipGroup
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:text="eBook" />
+                android:layout_marginTop="16dp"
+                app:chipSpacingHorizontal="8dp">
 
-            <CheckBox
-                android:id="@+id/idChkRead"
-                android:layout_width="wrap_content"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/idChkRead"
+                    style="@style/Widget.Lamplight.Chip.Toggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/toggle_read" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/idChkDigital"
+                    style="@style/Widget.Lamplight.Chip.Toggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/toggle_ebook" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/idChkLent"
+                    style="@style/Widget.Lamplight.Chip.Toggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/toggle_lent" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/idEdtLentToLayout"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:text="Read" />
+                android:layout_marginTop="12dp"
+                android:hint="@string/field_lent_to"
+                android:visibility="gone"
+                app:startIconDrawable="@drawable/ic_person">
 
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/idEdtLentTo"
+                    style="@style/Lamplight.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName|textCapWords" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/idBtnAddBook"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:text="@string/action_save" />
         </LinearLayout>
-
-        <EditText
-            android:id="@+id/idEdtLentTo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginLeft="20dp"
-            android:layout_marginTop="-20dp"
-            android:hint="Lent to..."
-            android:visibility="gone" />
-
-        <!--button for adding new course-->
-        <Button
-            android:id="@+id/idBtnAddBook"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:text="Save Book"
-            android:textAllCaps="false" />
-
-    </LinearLayout>
-</ScrollView>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>
