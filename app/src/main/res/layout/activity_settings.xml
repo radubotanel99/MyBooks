@@ -1,50 +1,210 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- More / Settings. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/settings"
     tools:context=".activities.SettingsActivity">
 
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Settings"
-        android:textColor="#000000"
-        android:textSize="50dp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.195" />
+    <include layout="@layout/view_blurred_background" />
 
-    <Button
-        android:id="@+id/exportBtn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@android:color/white"
-        android:text="Export books (ZIP with covers)"
-        android:textColor="#000000"
-        app:layout_constraintBottom_toTopOf="@+id/importBtn"
-        android:layout_marginStart="20dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
 
-    <Button
-        android:id="@+id/importBtn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:backgroundTint="@android:color/white"
-        android:text="Import from ZIP or CSV"
-        android:textColor="#000000"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/exportBtn" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/lp_screen_padding"
+            android:paddingTop="@dimen/lp_top_padding"
+            android:paddingEnd="@dimen/lp_screen_padding"
+            android:paddingBottom="@dimen/lp_nav_clearance"
+            android:tag="inset_both">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/settings_title"
+                android:textAppearance="@style/TextAppearance.Lamplight.Display" />
+
+            <!-- Appearance -->
+            <TextView
+                style="@style/Lamplight.SettingsHeader"
+                android:text="@string/settings_appearance" />
+
+            <com.firstapp.app.views.GlassPanel
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:glassCornerRadius="22dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_theme"
+                        android:textAppearance="@style/TextAppearance.Lamplight.Label.Bold"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/settings_theme_group"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        app:chipSpacingHorizontal="8dp"
+                        app:selectionRequired="true"
+                        app:singleLine="true"
+                        app:singleSelection="true">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/settings_theme_system"
+                            style="@style/Widget.Lamplight.Chip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checkable="true"
+                            android:text="@string/settings_theme_system" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/settings_theme_light"
+                            style="@style/Widget.Lamplight.Chip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checkable="true"
+                            android:text="@string/settings_theme_light" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/settings_theme_dark"
+                            style="@style/Widget.Lamplight.Chip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checkable="true"
+                            android:text="@string/settings_theme_dark" />
+                    </com.google.android.material.chip.ChipGroup>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:hint="@string/settings_name"
+                        app:helperText="@string/settings_name_hint"
+                        app:startIconDrawable="@drawable/ic_person">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/settings_name"
+                            style="@style/Lamplight.EditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionDone"
+                            android:inputType="textPersonName|textCapWords" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.firstapp.app.views.GlassPanel>
+
+            <!-- Library -->
+            <TextView
+                style="@style/Lamplight.SettingsHeader"
+                android:text="@string/settings_library" />
+
+            <com.firstapp.app.views.GlassPanel
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:glassCornerRadius="22dp">
+
+                <include
+                    android:id="@+id/settings_shelves"
+                    layout="@layout/item_settings_row" />
+            </com.firstapp.app.views.GlassPanel>
+
+            <!-- Backup -->
+            <TextView
+                style="@style/Lamplight.SettingsHeader"
+                android:text="@string/settings_backup" />
+
+            <com.firstapp.app.views.GlassPanel
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:glassCornerRadius="22dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <include
+                        android:id="@+id/exportBtn"
+                        layout="@layout/item_settings_row" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="52dp"
+                        android:background="@color/lp_glass_stroke" />
+
+                    <include
+                        android:id="@+id/importBtn"
+                        layout="@layout/item_settings_row" />
+                </LinearLayout>
+            </com.firstapp.app.views.GlassPanel>
+
+            <!-- About -->
+            <TextView
+                style="@style/Lamplight.SettingsHeader"
+                android:text="@string/settings_about" />
+
+            <com.firstapp.app.views.GlassPanel
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:glassCornerRadius="22dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_info"
+                        app:tint="@color/lp_accent" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/settings_version"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Lamplight.Label.Bold"
+                            android:textSize="15sp"
+                            tools:text="MyBooks · Version 1.0" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/settings_fonts"
+                            android:textAppearance="@style/TextAppearance.Lamplight.Body.Muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.firstapp.app.views.GlassPanel>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include layout="@layout/view_bottom_nav" />
+</FrameLayout>

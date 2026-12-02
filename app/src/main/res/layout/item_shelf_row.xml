@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One shelf on the Shelves screen: name · count · more · chevron. -->
+<com.firstapp.app.views.GlassPanel xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    app:glassBlur="false"
+    app:glassCornerRadius="18dp">
+
+    <LinearLayout
+        android:id="@+id/shelf_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/ripple_rounded"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingEnd="6dp">
+
+        <TextView
+            android:id="@+id/shelf_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/cormorant_garamond_medium"
+            android:maxLines="2"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:textColor="@color/lp_on_background"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/shelf_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:textAppearance="@style/TextAppearance.Lamplight.Label.Accent"
+            android:textSize="15sp" />
+
+        <ImageButton
+            android:id="@+id/shelf_more"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/ripple_circle"
+            android:contentDescription="@string/shelf_actions"
+            android:src="@drawable/ic_more"
+            app:tint="@color/lp_on_background_muted" />
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginEnd="8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/lp_on_background_muted" />
+    </LinearLayout>
+</com.firstapp.app.views.GlassPanel>

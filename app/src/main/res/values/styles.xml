@@ -291,4 +291,14 @@
     <style name="Widget.Lamplight.Chip.Sheet" parent="Widget.Lamplight.Chip">
         <item name="chipBackgroundColor">@color/chip_background_sheet</item>
     </style>
+    <!-- Section header above a glass group in Settings. -->
+    <style name="Lamplight.SettingsHeader" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Lamplight.Overline</item>
+        <item name="android:textSize">11sp</item>
+    </style>
 </resources>

@@ -39,9 +39,6 @@
         <activity
             android:name=".activities.AddBookActivity"
             android:exported="false" />
-        <activity
-            android:name=".activities.AddCategoryActivity"
-            android:exported="false" />
 
         <!-- AdministrationActivity is now the launcher activity -->
         <activity

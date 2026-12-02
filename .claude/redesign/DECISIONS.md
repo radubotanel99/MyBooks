@@ -80,3 +80,15 @@ Decisions taken during implementation where SPEC.md was silent or left a choice.
 - **Background**: the photo is cropped around its upper part (the mockup's `background-position: 70% 30%`, done with an image matrix) under `ScrimView.PRESET_STATS`, which darkens or lightens towards the bottom so the cards stay readable.
 - Stats now reloads in `onResume`, so the numbers are current after adding or deleting books in another tab.
 - **EazeGraph and nineoldandroids removed** from `app/build.gradle` (the old PieChart was the only user).
+
+## Phase 8: Shelves + Settings
+
+- **Shelves** (`ViewCategoriesActivity`): back button, "Shelves" title, a glass row per shelf (Cormorant 22sp name, accent count, "more" button, chevron), ordered by book count like everywhere else. Tap → Library filtered by that shelf. Long-press or "more" → **Delete** only; **Rename is skipped**: the data layer has no rename, and adding one would be a write method (the spec allows only read-only additions). Delete keeps the old flow and messages: confirm, then delete if `hasBooksInCategory` is false, otherwise "Cannot delete category. There are books which belongs to it." After deleting, the list simply reloads (the old code jumped to Home).
+- Rows are plain glass (`glassBlur=false`) over the already-blurred background: same look, no live blur per row.
+- "+ New shelf" pill bottom-right opens `AddCategorySheet` (phase 6); the list refreshes when a shelf is added.
+- **Removed**: `AddCategoryActivity` (+ manifest entry, `activity_add_category.xml`), `CategoryView` and `category_rv_item.xml`.
+- **Settings** (`SettingsActivity`, "More" tab):
+  - **Appearance**: System · Light · Dark as a single-select chip group (same chips as the rest of the app rather than a separate segmented-button style). It saves the choice in `ThemePrefs` and applies it immediately through `AppCompatDelegate`; `MyBooksApp` re-applies it at start. "Your name" is saved as you type and used by the Home greeting.
+  - **Library** → Shelves. **Backup**: Export / Import rows calling exactly the old `ZipExporter.exportToZip(this, "books", db.allBooks())` and `ZipImporter.openFilePicker()` / `onActivityResult`, with their own messages.
+  - **Storage permission** is now requested when Export or Import is tapped instead of every time the screen opens; Settings is a main tab now, and the old behaviour would prompt on every visit.
+  - **About**: "MyBooks · Version <BuildConfig.VERSION_NAME>" and the fonts line.
