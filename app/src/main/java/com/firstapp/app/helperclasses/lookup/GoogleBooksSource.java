@@ -6,7 +6,6 @@ import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
-import com.firstapp.app.BuildConfig;
 import com.firstapp.app.helperclasses.CoverStore;
 import com.firstapp.app.objects.Author;
 import com.firstapp.app.objects.Book;
@@ -29,9 +28,6 @@ public class GoogleBooksSource implements BookLookupSource {
     @Override
     public void lookup(String isbn, BookLookupCallback callback) {
         String url = "https://www.googleapis.com/books/v1/volumes?q=isbn:" + isbn;
-        if (!BuildConfig.GOOGLE_BOOKS_API_KEY.isEmpty()) {
-            url += "&key=" + BuildConfig.GOOGLE_BOOKS_API_KEY;
-        }
         RequestQueue queue = Volley.newRequestQueue(context);
 
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
@@ -84,10 +80,7 @@ public class GoogleBooksSource implements BookLookupSource {
     private String downloadCover(JSONObject imageLinks) {
         if (imageLinks == null) return "";
         String imageUrl = imageLinks.optString("thumbnail");
-        if (imageUrl.isEmpty()) imageUrl = imageLinks.optString("smallThumbnail");
         if (imageUrl.isEmpty()) return "";
-        // Google returns http:// links, which Android blocks by default; the same URL works over https.
-        if (imageUrl.startsWith("http://")) imageUrl = "https://" + imageUrl.substring("http://".length());
         return CoverStore.download(context.getApplicationContext(), imageUrl);
     }
 }
