@@ -39,7 +39,9 @@ import com.firstapp.app.views.FilterBottomSheet;
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class ViewBooksActivity extends AbstractActivity implements FilterListener {
 
@@ -118,15 +120,31 @@ public class ViewBooksActivity extends AbstractActivity implements FilterListene
     }
 
     private void filterBooks(String query) {
+        String[] words = plainText(query).trim().split("\\s+");
         ArrayList<Book> filteredList = new ArrayList<>();
 
         for (Book book : booksArrayList) {
-            if (book.getTitle().toLowerCase().contains(query.toLowerCase())) {
+            String title = plainText(book.getTitle());
+            boolean matches = true;
+            for (String word : words) {
+                if (!title.contains(word)) {
+                    matches = false;
+                    break;
+                }
+            }
+            if (matches) {
                 filteredList.add(book);
             }
         }
         bookView = new BookView(filteredList, ViewBooksActivity.this);
         booksRV.setAdapter(bookView);
+    }
+
+    private static String plainText(String text) {
+        if (text == null) return "";
+        return Normalizer.normalize(text, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "")
+                .toLowerCase(Locale.ROOT);
     }
 
     public void openAddBookActivity() {
