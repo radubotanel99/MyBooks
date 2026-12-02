@@ -21,6 +21,7 @@
     <color name="lp_scrim_mid">#C70C0805</color>
     <color name="lp_bg_overlay">#730E0906</color>
     <color name="lp_backdrop_wash">#EB0E0906</color>
+    <color name="lp_backdrop_wash_clear">#000E0906</color>
     <color name="lp_cover_shadow">#8C000000</color>
     <color name="lp_sheet_handle">#40C9B9A1</color>
 </resources>

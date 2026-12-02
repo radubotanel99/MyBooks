@@ -48,3 +48,15 @@ Decisions taken during implementation where SPEC.md was silent or left a choice.
 - **Extras**: `EXTRA_CATEGORY` resets filters and selects that shelf, `EXTRA_FOCUS_SEARCH` focuses the field and opens the keyboard, `EXTRA_CLEAR_FILTERS` ("See all") resets filters and search. They are consumed once, so coming back to the tab later keeps the user's current filters. Filters survive rotation (saved state).
 - **Grid item**: the read marker is a small filled check circle and the lent marker a small "Lent" pill, both in the primary-button colours, at the cover's bottom-right. Extra: a clear (×) button appears in the search field when it has text.
 - `BookView` and `books_rv_item.xml` deleted (replaced by `BookGridAdapter` + `item_book_grid.xml`, a `ListAdapter` with `DiffUtil`).
+
+## Phase 5: Book detail
+
+- **The detail screen reloads the book by id** (`Database.getBook`) in `onResume`, so it is current after toggles and after editing; the intent extras are still sent and used as the first values. If the book no longer exists it closes.
+- **Toggles save immediately** through the existing `Database.updateBook(...)` with every other field unchanged. (As before for any update, `updateBook` writes an empty ISBN; it never stored one.)
+- **Lend**: chip opens a bottom sheet ("Lend this book", a "Lent to" field, primary "Mark as lent"); an empty name is refused with a toast, like the form's validation. When lent, the chip reads "Lent to <name>" and tapping it asks "Has the book come back?" with "Mark as returned" (clears `lent` and `lentTo`).
+- **More menu** (PopupMenu on the glass circle): Edit, Share, Delete. Share sends "<title> by <author>" as plain text.
+- **Delete** keeps the confirmation; it now deletes the cover through `CoverStore.delete` (CLAUDE.md: covers go through CoverStore; the old code used `new File(imagePath)`, which crashed when the path was null) and then simply closes the screen instead of starting a new Library on top of the stack; Library/Home reload in `onResume`.
+- **Info card** fields are laid out in code in a 3-column grid (Publisher and ISBN span 2), skipping empty ones: no shelf, 0 pages, 0 copies, blank publisher, no date, no ISBN are left out. **Year** is the first 4-digit year found in the stored date ("JAN 1 2020" → 2020); a short non-matching value is shown as is.
+- **About** is hidden when there is no description; it is clamped to 4 lines with a "More" / "Less" toggle that only appears when the text is actually cut.
+- **Backdrop**: cover decoded small (200px on API 31+, 60px + stack blur below), blurred like the Library, then a ColorMatrix (dark: brightness .5, saturation .6; light: brightness 1.1, saturation .5) as in the mockups. The radial tint uses the cover's Palette dominant colour (darkened in dark mode, mixed 72% with white in light mode) fading into `lp_backdrop_wash`; without a cover the placeholder colour is used.
+- **Pinned Edit / Delete** sit on a short gradient fade (`bg_bottom_fade`) so scrolled text doesn't run into them.

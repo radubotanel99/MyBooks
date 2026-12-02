@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fades scrolled content out behind the detail screen's pinned Edit / Delete buttons. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:endColor="@color/lp_backdrop_wash"
+        android:centerColor="@color/lp_backdrop_wash"
+        android:centerY="0.55"
+        android:startColor="@color/lp_backdrop_wash_clear" />
+</shape>
