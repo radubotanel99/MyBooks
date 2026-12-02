@@ -39,7 +39,7 @@ The app is developed and deployed via **Android Studio**. Connect a device or st
 
 `Database.java` is the single entry point for all persistence — activities never touch `BookManager` or `CategoryManager` directly. Both managers are stateless helpers instantiated once; `Database` holds the `SQLiteOpenHelper` lifecycle.
 
-### Database schema (`library.db`, v9)
+### Database schema (file `library`, v9)
 Two tables:
 - `book` — id, title, author, description, copies, lentTo, category (FK → category.id), published_date, publisher, pages, isbn, digital, lent, read, image
 - `category` — id, name
@@ -53,11 +53,11 @@ Schema migrations live in `Database.onUpgrade`. Note: `isbn` is never written fr
 - `ViewOneBookActivity` — detail + edit/delete
 - `AddBookActivity` — add/edit form; receives an optional `Book` extra (`BOOK_TO_EDIT`) pre-populated from barcode scan
 - `StatsActivity` — charts using EazeGraph; queries aggregate counts (total, read, digital, lent) from `Database`
-- `ImportExportActivity` — CSV round-trip via `CsvExporter` / `CsvImporter`
+- `ImportExportActivity` — export via `ZipExporter` (Downloads/books.zip: `books.csv` with an `image` column + `images/<bookId>.jpg`); import via `ZipImporter`, which accepts that ZIP or a plain CSV (sniffs the `PK` header) and hands rows to `CSVReaderHelper` (RFC 4180 parsing; matches existing books on title+author+category+publisher and updates them, replacing the cover when the ZIP has one)
 
 ### External integrations
-- **Barcode scanning** — `CaptureAct` (ZXing wrapper) returns an ISBN string; `ViewBooksActivity` passes it to `BookLookupOrchestrator`, which tries sources in order, falling through on `onNotFound`: `GoogleBooksSource` (Google Books API) → `OpenLibrarySource` (Open Library API) → `ClbSource` (scrapes the clb.ro search and product pages with Jsoup; brittle if the site's HTML changes). All network calls use Volley. Each source downloads the cover thumbnail with `ImageDownloaderTask` (AsyncTask), saves it under `filesDir/books_Images/<title><isbn>.png`, and calls back with a pre-filled `Book`. `ViewBooksActivity` then launches `AddBookActivity`. New lookup sources implement `BookLookupSource` and are registered in `BookLookupOrchestrator`. All lookup code lives in `helperclasses/lookup/`.
-- **Images** — Picasso loads cover images from the saved local path in `ViewOneBookActivity` and list items.
+- **Barcode scanning** — `CaptureAct` (ZXing wrapper) returns an ISBN string; `ViewBooksActivity` passes it to `BookLookupOrchestrator`, which tries sources in order, falling through on `onNotFound`: `GoogleBooksSource` (Google Books API) → `OpenLibrarySource` (Open Library API) → `ClbSource` (scrapes the clb.ro search and product pages with Jsoup; brittle if the site's HTML changes). All network calls use Volley. Each source downloads the cover thumbnail via `CoverStore.download` (`ImageDownloaderTask`, AsyncTask) and calls back with a pre-filled `Book`. `ViewBooksActivity` then launches `AddBookActivity`. New lookup sources implement `BookLookupSource` and are registered in `BookLookupOrchestrator`. All lookup code lives in `helperclasses/lookup/`.
+- **Images** — `CoverStore` owns cover files in `filesDir/books_Images/`: new covers are `<uuid>.jpg` (JPEG q85); older ones may still be title-named PNGs. The DB `image` column stores the absolute path. Always create, import and delete covers through `CoverStore`; `AddBookActivity` writes a file only when the user picks an image, and deletes the cover it replaces. Picasso/BitmapFactory load covers from the stored path.
 
 ### Custom views
 `BookView` and `CategoryView` are custom `View` subclasses used as card items in lists. `FilterBottomSheet` is a `BottomSheetDialogFragment` for filtering the book list.

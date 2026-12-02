@@ -10,8 +10,8 @@ import android.widget.Button;
 
 import com.firstapp.app.R;
 import com.firstapp.app.database.Database;
-import com.firstapp.app.helperclasses.CsvExporter;
-import com.firstapp.app.helperclasses.CsvImporter;
+import com.firstapp.app.helperclasses.ZipExporter;
+import com.firstapp.app.helperclasses.ZipImporter;
 
 public class ImportExportActivity extends AbstractActivity {
     private static final int REQUEST_PERMISSION = 100;
@@ -20,7 +20,7 @@ public class ImportExportActivity extends AbstractActivity {
     private Button importBtn;
     private Button exportBtn;
     private Database db;
-    private CsvImporter importer;
+    private ZipImporter importer;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,14 +29,14 @@ public class ImportExportActivity extends AbstractActivity {
         requestStoragePermissions();
 
         db = Database.getInstance(this);
-        importer = new CsvImporter(db, ImportExportActivity.this );
+        importer = new ZipImporter(ImportExportActivity.this);
 
         exportBtn = (Button) findViewById(R.id.exportBtn);
         exportBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                CsvExporter exporter = new CsvExporter();
-                exporter.exportToCsv(ImportExportActivity.this, "books", db.allBooks());
+                ZipExporter exporter = new ZipExporter();
+                exporter.exportToZip(ImportExportActivity.this, "books", db.allBooks());
             }
         });
 
@@ -45,7 +45,6 @@ public class ImportExportActivity extends AbstractActivity {
         importBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-//                CsvImporter importer = new CsvImporter(db, ImportExportActivity.this );
                 importer.openFilePicker();
             }
         });

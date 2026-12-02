@@ -5,7 +5,7 @@ import android.content.Context;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
-import com.firstapp.app.helperclasses.ImageDownloaderTask;
+import com.firstapp.app.helperclasses.CoverStore;
 import com.firstapp.app.objects.Author;
 import com.firstapp.app.objects.Book;
 
@@ -88,7 +88,7 @@ public class ClbSource implements BookLookupSource {
             String publisher = text(doc.selectFirst("a[href*=ft_pr_producator]"));
             String description = parseDescription(doc);
             int pageCount = parsePageCount(doc);
-            String imagePath = downloadCover(doc, title, isbn);
+            String imagePath = downloadCover(doc);
 
             return new Book(0, title, new Author(author), description,
                     1, "", null, "", publisher, pageCount, isbn,
@@ -126,14 +126,13 @@ public class ClbSource implements BookLookupSource {
         return 0;
     }
 
-    private String downloadCover(Document doc, String title, String isbn) {
+    private String downloadCover(Document doc) {
         try {
             Element img = doc.selectFirst("img[src*=cdn.clb.ro]");
             if (img == null) return "";
             String imageUrl = img.attr("src");
             if (imageUrl.isEmpty()) return "";
-            new ImageDownloaderTask(context.getApplicationContext()).execute(imageUrl, title, isbn);
-            return context.getFilesDir() + "/books_Images/" + title + isbn + ".png";
+            return CoverStore.download(context.getApplicationContext(), imageUrl);
         } catch (Exception e) {
             return "";
         }

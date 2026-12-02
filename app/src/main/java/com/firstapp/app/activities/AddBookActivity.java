@@ -30,11 +30,10 @@ import android.widget.Toast;
 
 import com.firstapp.app.R;
 import com.firstapp.app.database.Database;
+import com.firstapp.app.helperclasses.CoverStore;
 import com.firstapp.app.objects.Book;
 import com.firstapp.app.objects.Category;
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -57,6 +56,8 @@ public class AddBookActivity extends AbstractActivity {
     private Button uploadImageButton;
 
     private Uri imageUri;
+    /** True once the user picked an image in this screen; only then is a cover file written. */
+    private boolean coverPicked = false;
 
     private int idBook;
     private String title, author, description, lentTo, category, publishedDate, publisher;
@@ -240,16 +241,6 @@ public class AddBookActivity extends AbstractActivity {
         boolean digital = digitalChk.isChecked();
         boolean lent = lentChk.isChecked();
         boolean read = readChk.isChecked();
-        Drawable drawable = bookImage.getDrawable();
-
-        String imagePath = "";
-        if (null != bookToEdit) {
-            imagePath = bookToEdit.getImagePath();
-        }
-        if (null == imagePath || "".equals(imagePath)) {
-            imagePath = addImageToFolder(drawable, title);
-        }
-
         if (isInputInvalid(title, category, lent, lentTo)) {
             return;
         }
@@ -258,6 +249,10 @@ public class AddBookActivity extends AbstractActivity {
             Toast.makeText(AddBookActivity.this, "You already have this book!", Toast.LENGTH_SHORT).show();
             return;
         }
+
+        // A barcode lookup may already have downloaded a cover; a picked image replaces it.
+        String imagePath = bookToEdit != null && bookToEdit.getImagePath() != null ? bookToEdit.getImagePath() : "";
+        imagePath = applyPickedCover(imagePath);
 
         db.addNewBook(title, author, publisher, category, description, copies, lentTo, publishedDate, numberOfPages,
                     digital, lent, read, imagePath);
@@ -280,12 +275,15 @@ public class AddBookActivity extends AbstractActivity {
         boolean digital = digitalChk.isChecked();
         boolean lent = lentChk.isChecked();
         boolean read = readChk.isChecked();
-        Drawable drawable = bookImage.getDrawable();
-        String imagePath = addImageToFolder(drawable, title);
 
         if (isInputInvalid(title, category, lent, lentTo)) {
             return;
         }
+
+        // Keep the existing cover file unless a new image was picked (a title change no longer
+        // creates a new file).
+        String imagePath = bookToEdit.getImagePath() != null ? bookToEdit.getImagePath() : "";
+        imagePath = applyPickedCover(imagePath);
 
         db.updateBook(bookToEdit.getId(), title, author,category, description, copies, lentTo,  publisher, publishedDate,
                     numberOfPages, digital, lent, read, imagePath);
@@ -321,6 +319,7 @@ public class AddBookActivity extends AbstractActivity {
             try {
                 Bitmap bitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), imageUri);
                 bookImage.setImageBitmap(bitmap);
+                coverPicked = true;
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -452,30 +451,24 @@ public class AddBookActivity extends AbstractActivity {
         datePickerDialog.show();
     }
 
-    public String addImageToFolder(Drawable drawable, String bookTitle) {
-        if (drawable == null) {
-            return "";
+    /**
+     * If the user picked an image, saves it as a new cover file (unique name, JPEG), deletes the
+     * cover it replaces and returns the new path. Otherwise returns currentPath unchanged.
+     */
+    private String applyPickedCover(String currentPath) {
+        if (!coverPicked) {
+            return currentPath;
         }
-        Bitmap bitmap = null;
-        if (drawable instanceof BitmapDrawable) {
-            BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
-            bitmap = bitmapDrawable.getBitmap();
+        Drawable drawable = bookImage.getDrawable();
+        if (!(drawable instanceof BitmapDrawable)) {
+            return currentPath;
         }
-        String directoryPath = getFilesDir() + "/books_Images/";
-        File directory = new File(directoryPath);
-        if (!directory.exists()) {
-            directory.mkdirs();
+        String newPath = CoverStore.saveBitmap(this, ((BitmapDrawable) drawable).getBitmap());
+        if (newPath.isEmpty()) {
+            Toast.makeText(this, "The cover image could not be saved.", Toast.LENGTH_SHORT).show();
+            return currentPath;
         }
-        String imageName = bookTitle + ".png";
-        File imageFile = new File(directory, imageName);
-        String imagePath = directoryPath + imageName;
-        try {
-            FileOutputStream fos = new FileOutputStream(imageFile);
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos);
-            fos.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return imagePath;
+        CoverStore.delete(this, currentPath);
+        return newPath;
     }
 }

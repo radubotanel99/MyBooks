@@ -6,7 +6,7 @@ import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
-import com.firstapp.app.helperclasses.ImageDownloaderTask;
+import com.firstapp.app.helperclasses.CoverStore;
 import com.firstapp.app.objects.Author;
 import com.firstapp.app.objects.Book;
 
@@ -43,7 +43,7 @@ public class OpenLibrarySource implements BookLookupSource {
                     int pageCount = bookData.optInt("number_of_pages");
 
                     JSONObject cover = bookData.optJSONObject("cover");
-                    String imagePath = downloadCover(cover, title, isbn);
+                    String imagePath = downloadCover(cover);
 
                     callback.onBookFound(new Book(0, title, new Author(author), description,
                             1, "", null, publishedDate, publisher, pageCount, isbn,
@@ -84,12 +84,11 @@ public class OpenLibrarySource implements BookLookupSource {
         return "";
     }
 
-    private String downloadCover(JSONObject cover, String title, String isbn) {
+    private String downloadCover(JSONObject cover) {
         if (cover == null) return "";
         String imageUrl = cover.optString("medium");
         if (imageUrl.isEmpty()) imageUrl = cover.optString("large");
         if (imageUrl.isEmpty()) return "";
-        new ImageDownloaderTask(context.getApplicationContext()).execute(imageUrl, title, isbn);
-        return context.getFilesDir() + "/books_Images/" + title + isbn + ".png";
+        return CoverStore.download(context.getApplicationContext(), imageUrl);
     }
 }

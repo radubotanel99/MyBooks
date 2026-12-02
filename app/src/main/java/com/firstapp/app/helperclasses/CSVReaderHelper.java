@@ -11,11 +11,15 @@ import com.firstapp.app.objects.Author;
 import com.firstapp.app.objects.Book;
 import com.firstapp.app.objects.Category;
 import com.opencsv.CSVReader;
+import com.opencsv.CSVReaderBuilder;
+import com.opencsv.RFC4180ParserBuilder;
 import com.opencsv.exceptions.CsvValidationException;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -23,8 +27,24 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class CSVReaderHelper {
-    public void readAndCheckCSVContent(Reader reader, Context context) {
-        try (CSVReader csvReader = new CSVReader(reader)) {
+    private Context context;
+    /** Images unpacked from an import ZIP, keyed by their name in the ZIP (e.g. "images/42.jpg"). */
+    private Map<String, File> images = Collections.emptyMap();
+    private int coversImported;
+
+    /**
+     * Imports every row of the CSV. images maps the values of the CSV's "image" column to the
+     * unpacked files; pass an empty map for a plain CSV import.
+     */
+    public void readAndCheckCSVContent(Reader reader, Context context, Map<String, File> images) {
+        this.context = context;
+        this.images = images;
+        this.coversImported = 0;
+        // RFC 4180 parsing: the default opencsv parser also treats '\' as an escape character,
+        // which would corrupt any field containing a backslash.
+        try (CSVReader csvReader = new CSVReaderBuilder(reader)
+                .withCSVParser(new RFC4180ParserBuilder().build())
+                .build()) {
             // Read the header row
             String[] headers = csvReader.readNext();
             if (headers == null) {
@@ -53,8 +73,11 @@ public class CSVReaderHelper {
                     added++;
                 }
             }
-            Toast.makeText(context, "Import finished: " + added + " added, " + updated + " updated.",
-                    Toast.LENGTH_SHORT).show();
+            String message = "Import finished: " + added + " added, " + updated + " updated";
+            if (!images.isEmpty()) {
+                message += ", " + coversImported + " covers";
+            }
+            Toast.makeText(context, message + ".", Toast.LENGTH_LONG).show();
         } catch (CsvValidationException e) {
             e.printStackTrace();
         } catch (IOException e) {
@@ -137,17 +160,33 @@ public class CSVReaderHelper {
             }
         }
 
+        // A cover in the ZIP replaces the book's current one; with no cover in the file (plain CSV,
+        // empty image cell, or a missing image entry) an existing book keeps its cover.
+        String oldCover = existing != null && existing.getImagePath() != null ? existing.getImagePath() : "";
+        String cover = oldCover;
+        File imported = images.get(valueOrEmpty(headerMapping.get(IMAGE)).trim());
+        if (imported != null) {
+            String newCover = CoverStore.importFile(context, imported);
+            if (!newCover.isEmpty()) {
+                cover = newCover;
+                coversImported++;
+            }
+        }
+
         if (existing != null) {
             db.updateBook(book.getId(), book.getTitle(), book.getAuthor().getName(), book.getCategory().getName(),
                     book.getDescription(), String.valueOf(book.getCopies()), book.getLentTo(), book.getPublisher(),
                     book.getPublishedDate(), book.getPages(), book.isDigital(), book.isLent(), book.isRead(),
-                    book.getImagePath());
+                    cover);
+            if (!cover.equals(oldCover)) {
+                CoverStore.delete(context, oldCover);
+            }
             return true;
         }
 
         db.addNewBook(book.getTitle(), book.getAuthor().getName(), book.getPublisher(), book.getCategory().getName(),
                 book.getDescription(), book.getCopies(), book.getLentTo(),
-                book.getPublishedDate(), book.getPages(), book.isDigital(), book.isLent(), book.isRead(), "");
+                book.getPublishedDate(), book.getPages(), book.isDigital(), book.isLent(), book.isRead(), cover);
         return false;
     }
 
