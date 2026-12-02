@@ -13,7 +13,7 @@ import com.firstapp.app.database.Database;
 import com.firstapp.app.helperclasses.ZipExporter;
 import com.firstapp.app.helperclasses.ZipImporter;
 
-public class ImportExportActivity extends AbstractActivity {
+public class SettingsActivity extends AbstractActivity {
     private static final int REQUEST_PERMISSION = 100;
     private static final int PICK_CSV_FILE = 101;
 
@@ -24,19 +24,19 @@ public class ImportExportActivity extends AbstractActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_import_export);
+        setContentView(R.layout.activity_settings);
 
         requestStoragePermissions();
 
         db = Database.getInstance(this);
-        importer = new ZipImporter(ImportExportActivity.this);
+        importer = new ZipImporter(SettingsActivity.this);
 
         exportBtn = (Button) findViewById(R.id.exportBtn);
         exportBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 ZipExporter exporter = new ZipExporter();
-                exporter.exportToZip(ImportExportActivity.this, "books", db.allBooks());
+                exporter.exportToZip(SettingsActivity.this, "books", db.allBooks());
             }
         });
 

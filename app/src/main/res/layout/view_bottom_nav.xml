@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating glass pill navigation, included at the bottom of every top-level screen. -->
+<com.firstapp.app.views.GlassPanel xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottom_nav"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/lp_nav_height"
+    android:layout_gravity="bottom"
+    android:layout_marginStart="@dimen/lp_nav_side_margin"
+    android:layout_marginEnd="@dimen/lp_nav_side_margin"
+    android:layout_marginBottom="@dimen/lp_nav_bottom_margin"
+    android:tag="inset_margin_bottom"
+    app:glassCornerRadius="@dimen/lp_radius_nav">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
+
+        <LinearLayout
+            android:id="@+id/nav_home"
+            style="@style/Lamplight.NavItem">
+
+            <ImageView
+                android:id="@+id/nav_home_icon"
+                style="@style/Lamplight.NavIcon"
+                android:src="@drawable/ic_home" />
+
+            <TextView
+                android:id="@+id/nav_home_label"
+                style="@style/Lamplight.NavLabel"
+                android:text="@string/nav_home" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_library"
+            style="@style/Lamplight.NavItem">
+
+            <ImageView
+                android:id="@+id/nav_library_icon"
+                style="@style/Lamplight.NavIcon"
+                android:src="@drawable/ic_library" />
+
+            <TextView
+                android:id="@+id/nav_library_label"
+                style="@style/Lamplight.NavLabel"
+                android:text="@string/nav_library" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:id="@+id/nav_scan"
+                android:layout_width="@dimen/lp_scan_button"
+                android:layout_height="@dimen/lp_scan_button"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_scan_button"
+                android:clickable="true"
+                android:contentDescription="@string/nav_add_book"
+                android:focusable="true"
+                android:foreground="@drawable/ripple_circle">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_scan"
+                    app:tint="@color/lp_on_primary_button" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_stats"
+            style="@style/Lamplight.NavItem">
+
+            <ImageView
+                android:id="@+id/nav_stats_icon"
+                style="@style/Lamplight.NavIcon"
+                android:src="@drawable/ic_stats" />
+
+            <TextView
+                android:id="@+id/nav_stats_label"
+                style="@style/Lamplight.NavLabel"
+                android:text="@string/nav_stats" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_more"
+            style="@style/Lamplight.NavItem">
+
+            <ImageView
+                android:id="@+id/nav_more_icon"
+                style="@style/Lamplight.NavIcon"
+                android:src="@drawable/ic_settings" />
+
+            <TextView
+                android:id="@+id/nav_more_label"
+                style="@style/Lamplight.NavLabel"
+                android:text="@string/nav_more" />
+        </LinearLayout>
+    </LinearLayout>
+</com.firstapp.app.views.GlassPanel>

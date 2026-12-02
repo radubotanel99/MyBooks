@@ -83,7 +83,7 @@ public class AdministrationActivity extends AbstractActivity {
         importExportBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                openImportExportActivity();
+                openSettingsActivity();
             }
         });
     }
@@ -118,8 +118,8 @@ public class AdministrationActivity extends AbstractActivity {
         // we are here, nothing to do...
     }
 
-    private void openImportExportActivity() {
-        Intent intent = new Intent(this, ImportExportActivity.class);
+    private void openSettingsActivity() {
+        Intent intent = new Intent(this, SettingsActivity.class);
         startActivity(intent);
     }
 

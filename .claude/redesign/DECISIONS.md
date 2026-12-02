@@ -18,3 +18,12 @@ Decisions taken during implementation where SPEC.md was silent or left a choice.
 - **Scrims**: `views/ScrimView` draws a multi-stop `LinearGradient` from `lp_scrim_top` → nearly clear → `lp_scrim_bottom`, with stops taken from the mockups (Home and Stats presets). A `GradientDrawable` only allows three colours.
 - **Photo placement**: all photo backgrounds use `centerCrop` and stay fixed while content scrolls over them (the glass blur then stays stable).
 - **Blur helper**: `BlurHelper` decodes photos downscaled (360px wide for RenderEffect on API 31+, 90px wide for the Java stack blur on older APIs) and caches results in an 8 MB `LruCache`.
+
+## Phase 2: navigation shell
+
+- **Bottom nav logic lives in `AbstractActivity`**: a screen returns its tab from `getNavTab()`; if the layout includes `view_bottom_nav`, the bar is wired in `onContentChanged()`. Library / Stats / More open with `FLAG_ACTIVITY_REORDER_TO_FRONT`, Home with `CLEAR_TOP | SINGLE_TOP`, all with `overridePendingTransition(0, 0)`. Back on Library / Stats / More goes to Home (which clears the screens above it); back on Home exits.
+- **`ScanFlow`** (`helperclasses/ScanFlow.java`) is created by `AbstractActivity.onCreate` for every top-level screen (the Activity Result launcher must be registered there). Lookup, progress messages, cancel, "not found" dialog and the hand-off to `AddBookActivity` (`BOOK_TO_EDIT`) are unchanged; it also passes `ScanFlow.EXTRA_FROM_SCAN` so the form can show its banner.
+- **Add-book sheet** is a `BottomSheetDialogFragment` (`views/AddBookSheet`), so it survives rotation.
+- **Lookup progress dialog** restyled already here (it moved into `ScanFlow`): Material dialog with the serif title "Looking up your book…", the current step in muted text, the ISBN, an indeterminate amber `LinearProgressIndicator` and a full-width glass Cancel button inside the dialog (instead of the old dialog negative button; it does the same thing).
+- **`ImportExportActivity` renamed to `SettingsActivity`** in this phase (the nav's More tab needs it); the screen itself is redesigned in phase 8.
+- **Sheets inside dialogs can't blur** (no BlurTarget in a dialog window), so option rows in sheets use `bg_sheet_option` (`lp_glass_track` fill + glass stroke): plain `lp_glass` is nearly invisible on the `lp_background` sheet surface in light mode.

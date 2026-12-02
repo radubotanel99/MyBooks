@@ -6,8 +6,12 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -15,6 +19,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.firstapp.app.R;
+import com.firstapp.app.helperclasses.ScanFlow;
+import com.firstapp.app.views.AddBookSheet;
 
 /**
  * Base class of all screens: draws edge-to-edge under transparent system bars and adds the
@@ -33,10 +39,91 @@ public class AbstractActivity extends AppCompatActivity {
     private static final String TAG_BOTH = "inset_both";
     private static final String TAG_MARGIN_BOTTOM = "inset_margin_bottom";
 
+    /** Which bottom-navigation tab a screen is; TAB_NONE screens have no bottom bar. */
+    public static final int TAB_NONE = 0;
+    public static final int TAB_HOME = 1;
+    public static final int TAB_LIBRARY = 2;
+    public static final int TAB_STATS = 3;
+    public static final int TAB_MORE = 4;
+
+    private ScanFlow scanFlow;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setUpEdgeToEdge();
+        if (getNavTab() != TAB_NONE) {
+            // Registers an Activity Result launcher, so it must be created here.
+            scanFlow = new ScanFlow(this);
+        }
+        if (getNavTab() != TAB_NONE && getNavTab() != TAB_HOME) {
+            // Back from a top-level screen goes Home; back on Home exits.
+            getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                    openAdministrationActivity();
+                    finish();
+                    overridePendingTransition(0, 0);
+                }
+            });
+        }
+    }
+
+    /** Top-level screens return their tab here. */
+    protected int getNavTab() {
+        return TAB_NONE;
+    }
+
+    /** Barcode scan → lookup → pre-filled book form. Available on top-level screens. */
+    public void startScanFlow() {
+        if (scanFlow != null) scanFlow.start();
+    }
+
+    /** The bottom bar's Scan button: "Scan barcode" or "Add manually". */
+    public void showAddBookSheet() {
+        if (getSupportFragmentManager().findFragmentByTag(AddBookSheet.TAG) == null) {
+            new AddBookSheet().show(getSupportFragmentManager(), AddBookSheet.TAG);
+        }
+    }
+
+    private void setUpBottomNav() {
+        View nav = findViewById(R.id.bottom_nav);
+        if (nav == null) return;
+        int tab = getNavTab();
+        bindNavItem(R.id.nav_home, R.id.nav_home_icon, R.id.nav_home_label, TAB_HOME, tab);
+        bindNavItem(R.id.nav_library, R.id.nav_library_icon, R.id.nav_library_label, TAB_LIBRARY, tab);
+        bindNavItem(R.id.nav_stats, R.id.nav_stats_icon, R.id.nav_stats_label, TAB_STATS, tab);
+        bindNavItem(R.id.nav_more, R.id.nav_more_icon, R.id.nav_more_label, TAB_MORE, tab);
+        findViewById(R.id.nav_scan).setOnClickListener(v -> showAddBookSheet());
+    }
+
+    private void bindNavItem(int itemId, int iconId, int labelId, int itemTab, int currentTab) {
+        View item = findViewById(itemId);
+        ImageView icon = findViewById(iconId);
+        TextView label = findViewById(labelId);
+        boolean active = itemTab == currentTab;
+        int color = ContextCompat.getColor(this, active ? R.color.lp_accent : R.color.lp_on_background_muted);
+        icon.setColorFilter(color);
+        label.setTextColor(color);
+        item.setSelected(active);
+        item.setOnClickListener(v -> {
+            if (!active) openTab(itemTab);
+        });
+    }
+
+    /** Switches to a top-level screen without a transition flash. */
+    protected void openTab(int tab) {
+        if (tab == TAB_HOME) {
+            openAdministrationActivity();
+            if (getNavTab() != TAB_NONE) finish();
+        } else {
+            Class<?> target = tab == TAB_LIBRARY ? ViewBooksActivity.class
+                    : tab == TAB_STATS ? StatsActivity.class : SettingsActivity.class;
+            Intent intent = new Intent(this, target);
+            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+            startActivity(intent);
+        }
+        overridePendingTransition(0, 0);
     }
 
     private void setUpEdgeToEdge() {
@@ -69,6 +156,7 @@ public class AbstractActivity extends AppCompatActivity {
             return windowInsets;
         });
         ViewCompat.requestApplyInsets(content);
+        setUpBottomNav();
     }
 
     private void applyInsets(View view, int top, int bottomWithIme, int bottom) {
