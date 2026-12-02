@@ -19,7 +19,19 @@ import java.net.URL;
  */
 public class ImageDownloaderTask extends AsyncTask<String, Void, Boolean> {
 
+    public interface Listener {
+        /** Called on the main thread once the file is saved (true) or the download failed (false). */
+        void onFinished(boolean success);
+    }
+
     private static final String TAG = "ImageDownloaderTask";
+    private static final int TIMEOUT_MS = 10000;
+
+    private final Listener listener;
+
+    public ImageDownloaderTask(Listener listener) {
+        this.listener = listener;
+    }
 
     @Override
     protected Boolean doInBackground(String... params) {
@@ -32,6 +44,9 @@ public class ImageDownloaderTask extends AsyncTask<String, Void, Boolean> {
         Bitmap bitmap;
         try {
             HttpURLConnection connection = (HttpURLConnection) new URL(imageUrl).openConnection();
+            // The book form waits for this download, so never hang on a slow server.
+            connection.setConnectTimeout(TIMEOUT_MS);
+            connection.setReadTimeout(TIMEOUT_MS);
             connection.setDoInput(true);
             connection.connect();
             try (InputStream input = connection.getInputStream()) {
@@ -67,5 +82,6 @@ public class ImageDownloaderTask extends AsyncTask<String, Void, Boolean> {
         } else {
             Log.e(TAG, "Failed to download and save image.");
         }
+        listener.onFinished(success);
     }
 }

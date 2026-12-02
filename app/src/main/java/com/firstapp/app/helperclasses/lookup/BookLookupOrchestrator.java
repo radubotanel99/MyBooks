@@ -38,24 +38,36 @@ public class BookLookupOrchestrator {
         source.lookup(isbn, new BookLookupCallback() {
             @Override
             public void onBookFound(Book book) {
-                boolean hasCover = book.getImagePath() != null && !book.getImagePath().isEmpty();
-                if (hasCover || source == webSearch) {
-                    callback.onBookFound(book);
+                // Sources return the cover's web address in imagePath (or "").
+                String coverUrl = book.getImagePath() != null ? book.getImagePath() : "";
+                if (!coverUrl.isEmpty() || source == webSearch) {
+                    deliverWithCover(book, coverUrl, callback);
                     return;
                 }
                 // Keep this source's details, but look on the web for the missing cover.
-                webSearch.findCover(isbn, imageUrl -> {
-                    if (!imageUrl.isEmpty()) {
-                        book.setImagePath(CoverStore.download(context.getApplicationContext(), imageUrl));
-                    }
-                    callback.onBookFound(book);
-                });
+                webSearch.findCover(isbn, imageUrl -> deliverWithCover(book, imageUrl, callback));
             }
 
             @Override
             public void onNotFound() {
                 tryNext(isbn, index + 1, callback);
             }
+        });
+    }
+
+    /**
+     * Downloads the cover and hands the book on only once the file is saved, so the book form can
+     * show it straight away. A failed download leaves the book without a cover.
+     */
+    private void deliverWithCover(Book book, String coverUrl, BookLookupCallback callback) {
+        if (coverUrl.isEmpty()) {
+            book.setImagePath("");
+            callback.onBookFound(book);
+            return;
+        }
+        CoverStore.download(context.getApplicationContext(), coverUrl, path -> {
+            book.setImagePath(path);
+            callback.onBookFound(book);
         });
     }
 }

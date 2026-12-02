@@ -7,7 +7,6 @@ import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.firstapp.app.BuildConfig;
-import com.firstapp.app.helperclasses.CoverStore;
 import com.firstapp.app.objects.Author;
 import com.firstapp.app.objects.Book;
 
@@ -49,11 +48,9 @@ public class GoogleBooksSource implements BookLookupSource {
                         int pageCount = volumeInfo.optInt("pageCount");
 
                         JSONObject imageLinks = volumeInfo.optJSONObject("imageLinks");
-                        String imagePath = downloadCover(imageLinks);
-
                         callback.onBookFound(new Book(0, title, new Author(author), description,
                                 1, "", null, publishedDate, publisher, pageCount, isbn,
-                                false, false, false, imagePath));
+                                false, false, false, coverUrl(imageLinks)));
                     } catch (JSONException e) {
                         callback.onNotFound();
                     }
@@ -81,13 +78,12 @@ public class GoogleBooksSource implements BookLookupSource {
         }
     }
 
-    private String downloadCover(JSONObject imageLinks) {
+    private String coverUrl(JSONObject imageLinks) {
         if (imageLinks == null) return "";
         String imageUrl = imageLinks.optString("thumbnail");
         if (imageUrl.isEmpty()) imageUrl = imageLinks.optString("smallThumbnail");
-        if (imageUrl.isEmpty()) return "";
         // Google returns http:// links, which Android blocks by default; the same URL works over https.
         if (imageUrl.startsWith("http://")) imageUrl = "https://" + imageUrl.substring("http://".length());
-        return CoverStore.download(context.getApplicationContext(), imageUrl);
+        return imageUrl;
     }
 }

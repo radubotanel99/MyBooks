@@ -59,11 +59,19 @@ public final class CoverStore {
         return "";
     }
 
-    /** Downloads the image at imageUrl in the background into a new cover file and returns its path. */
-    public static String download(Context context, String imageUrl) {
+    public interface DownloadCallback {
+        /** The saved cover's path, or "" if the download failed. Called on the main thread. */
+        void onDownloaded(String path);
+    }
+
+    /**
+     * Downloads the image at imageUrl in the background into a new cover file and calls back once
+     * the file is complete, so nothing reads the cover before it exists. Call on the main thread.
+     */
+    public static void download(Context context, String imageUrl, DownloadCallback callback) {
         String path = newCoverPath(context);
-        new ImageDownloaderTask().execute(imageUrl, path);
-        return path;
+        new ImageDownloaderTask(success -> callback.onDownloaded(success ? path : ""))
+                .execute(imageUrl, path);
     }
 
     /**

@@ -136,11 +136,6 @@ public class AddBookActivity extends AbstractActivity {
 
         String imagePath = bookToEdit.getImagePath();
         if (null != imagePath) {
-//            try {
-//                Thread.sleep(4000); // it's needed to save the image first, then show it in view
-//            } catch (InterruptedException e) {
-//                e.printStackTrace();
-//            }
             Bitmap imageBitmap = BitmapFactory.decodeFile(imagePath);
             bookImage.setImageBitmap(imageBitmap);
             bookImage.setImageURI(Uri.parse(imagePath));
