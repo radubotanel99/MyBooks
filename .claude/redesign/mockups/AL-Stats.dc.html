@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lamplight Light — Stats</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#9A6420;text-decoration:none}a:hover{color:#6F4510}
+.bgL{background:#FAF6EF url(/_blob/6a3ef38808549156e8a84b306370bb38) center -260px/100% auto no-repeat}
+.glass{background:rgba(255,252,246,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 24px rgba(80,58,30,.08)}
+.row{display:grid;grid-template-columns:132px 1fr 26px;align-items:center;gap:10px;font-size:12px}
+.row i{display:block;height:6px;border-radius:3px;background:#C98A3A}
+.row em{font-style:normal;text-align:right;color:#6E6052}
+</style>
+</helmet>
+<div class="bgL" style="width:390px;height:844px;position:relative;overflow:hidden;font-family:Manrope,sans-serif;color:#2A2118">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,246,239,.5) 0%,rgba(250,246,239,.1) 18%,rgba(250,246,239,.6) 36%,#FAF6EF 52%)"></div>
+<div style="position:relative;padding:56px 22px 0;display:flex;flex-direction:column;gap:16px">
+<h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:40px;line-height:1">Reading life</h1>
+<div class="glass" style="border-radius:24px;padding:18px 20px;display:flex;align-items:center;gap:20px">
+<svg width="136" height="136" viewBox="0 0 136 136" role="img" aria-label="25 of 84 books read, 29 percent"><circle cx="68" cy="68" r="58" fill="none" stroke="rgba(42,33,24,.1)" stroke-width="10"></circle><circle cx="68" cy="68" r="58" fill="none" stroke="#C98A3A" stroke-width="10" stroke-linecap="round" stroke-dasharray="106 365" transform="rotate(-90 68 68)"></circle><text x="68" y="74" text-anchor="middle" fill="#2A2118" font-family="Cormorant Garamond,serif" font-size="38" font-weight="600">29%</text></svg>
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:600;line-height:1">84</span>
+<span style="font-size:13px;color:#6E6052">books in the library</span>
+<span style="font-size:13px;color:#9A6420;font-weight:700;margin-top:6px">25 read · 59 to go</span>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<div class="glass" style="border-radius:18px;padding:12px 14px"><div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;line-height:1">25</div><div style="font-size:12px;color:#6E6052;margin-top:4px">Read</div></div>
+<div class="glass" style="border-radius:18px;padding:12px 14px"><div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;line-height:1">3</div><div style="font-size:12px;color:#6E6052;margin-top:4px">Lent out</div></div>
+<div class="glass" style="border-radius:18px;padding:12px 14px"><div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;line-height:1">0</div><div style="font-size:12px;color:#6E6052;margin-top:4px">eBooks</div></div>
+</div>
+<div class="glass" style="border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:11px">
+<h2 style="margin:0 0 2px;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500">By shelf</h2>
+<div class="row"><span>Teologie</span><i style="width:100%"></i><em>37</em></div>
+<div class="row"><span>Dezvoltare personală</span><i style="width:51%"></i><em>19</em></div>
+<div class="row"><span>Despre căsătorie</span><i style="width:22%"></i><em>8</em></div>
+<div class="row"><span>Psihologie</span><i style="width:22%"></i><em>8</em></div>
+<div class="row"><span>Educație financiară</span><i style="width:11%"></i><em>4</em></div>
+<div class="row"><span>Muzică</span><i style="width:8%"></i><em>3</em></div>
+<div class="row"><span>Creștine</span><i style="width:8%"></i><em>3</em></div>
+<div class="row"><span>Poezii</span><i style="width:5%"></i><em>2</em></div>
+</div>
+</div>
+<nav class="glass" style="position:absolute;left:16px;right:16px;bottom:22px;height:68px;border-radius:34px;display:flex;align-items:center;justify-content:space-around;font-size:10px;font-weight:600">
+<a href="AL-Home.dc.html" style="color:#6E6052;display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="AL-Library.dc.html" style="color:#6E6052;display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15-3.5 1z"></path></svg>Library</a>
+<a href="#" aria-label="Scan ISBN" style="width:52px;height:52px;border-radius:26px;background:#2A2118;color:#F6D9A8;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"></path></svg></a>
+<a href="AL-Stats.dc.html" style="color:#9A6420;display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg>Stats</a>
+<a href="#" style="color:#6E6052;display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>More</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

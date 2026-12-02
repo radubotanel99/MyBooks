@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lamplight — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#E8B86D;text-decoration:none}a:hover{color:#F3D29C}
+.bgA{background:url(/_blob/f87a2bcce346934309ca4a6522c70d3f) 70% center/cover}
+.glass{background:rgba(28,20,14,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,236,210,.14)}
+.cv{flex:none;border-radius:4px 8px 8px 4px;box-shadow:0 14px 28px rgba(0,0,0,.55),inset 3px 0 0 rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:space-between;padding:12px 10px;box-sizing:border-box;font-family:'Cormorant Garamond',serif;color:#fff}
+</style>
+</helmet>
+<div class="bgA" style="width:390px;height:844px;position:relative;overflow:hidden;font-family:Manrope,sans-serif;color:#F5ECDD">
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,8,5,.35) 0%,rgba(12,8,5,.15) 30%,rgba(12,8,5,.78) 62%,rgba(10,7,4,.95) 100%)"></div>
+<div style="position:relative;padding:56px 22px 0;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div>
+<p style="margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#E8B86D">Good evening, Radu</p>
+<h1 style="margin:6px 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:46px;line-height:1">Your library</h1>
+</div>
+<button aria-label="Search" class="glass" style="width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:#F5ECDD;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+</div>
+<div class="glass" style="border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:14px;margin-top:76px">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:600;line-height:1">84</span><span style="font-size:14px;color:#D9CBB5">books on your shelves</span></div>
+<span style="font-size:13px;color:#E8B86D;font-weight:600">29% read</span>
+</div>
+<div style="height:4px;border-radius:2px;background:rgba(255,236,210,.16)"><div style="width:29%;height:4px;border-radius:2px;background:#E8B86D"></div></div>
+<div style="display:flex;gap:18px;font-size:13px;color:#D9CBB5"><span><b style="color:#F5ECDD">25</b> read</span><span><b style="color:#F5ECDD">59</b> waiting</span><span><b style="color:#F5ECDD">3</b> lent out</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500">Recently added</h2><a href="A-Library.dc.html" style="font-size:13px;font-weight:600">See all</a></div>
+<div style="display:flex;gap:14px">
+<a href="A-Book.dc.html" class="cv" style="width:104px;height:156px;background:#2F3F52"><span style="font-size:17px;line-height:1.05;font-weight:600">12 reguli de viață</span><span style="font-family:Manrope;font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:.85">Jordan B. Peterson</span></a>
+<div class="cv" style="width:104px;height:156px;background:#8C5A3C"><span style="font-size:17px;line-height:1.05;font-weight:600">7 ani în Occident</span><span style="font-family:Manrope;font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:.85">Mihail Neamțu</span></div>
+<div class="cv" style="width:104px;height:156px;background:#B9433C"><span style="font-size:17px;line-height:1.05;font-weight:600">Arta conversației</span><span style="font-family:Manrope;font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:.85">Sam Horn</span></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500">Shelves</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px">
+<a href="A-Library.dc.html" class="glass" style="padding:8px 14px;border-radius:18px;color:#F5ECDD">Teologie <span style="color:#E8B86D">37</span></a>
+<a href="A-Library.dc.html" class="glass" style="padding:8px 14px;border-radius:18px;color:#F5ECDD">Dezvoltare personală <span style="color:#E8B86D">19</span></a>
+<a href="A-Library.dc.html" class="glass" style="padding:8px 14px;border-radius:18px;color:#F5ECDD">Psihologie <span style="color:#E8B86D">8</span></a>
+<a href="A-Library.dc.html" class="glass" style="padding:8px 14px;border-radius:18px;color:#F5ECDD">Despre căsătorie <span style="color:#E8B86D">8</span></a>
+<a href="A-Library.dc.html" class="glass" style="padding:8px 14px;border-radius:18px;color:#F5ECDD">+4 more</a>
+</div>
+</div>
+</div>
+<nav class="glass" style="position:absolute;left:16px;right:16px;bottom:22px;height:68px;border-radius:34px;display:flex;align-items:center;justify-content:space-around;font-size:10px">
+<a href="Main.dc.html" aria-label="Home" style="color:#E8B86D;display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"></path></svg>Home</a>
+<a href="A-Library.dc.html" aria-label="Library" style="color:#D9CBB5;display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15-3.5 1z"></path></svg>Library</a>
+<a href="#" aria-label="Scan ISBN" style="width:52px;height:52px;border-radius:26px;background:#E8B86D;color:#2A1C10;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"></path></svg></a>
+<a href="A-Stats.dc.html" aria-label="Stats" style="color:#D9CBB5;display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg>Stats</a>
+<a href="#" aria-label="Settings" style="color:#D9CBB5;display:flex;flex-direction:column;align-items:center;gap:3px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>More</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
