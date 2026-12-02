@@ -64,8 +64,6 @@ dependencies {
 
     // Chart and graph library
 
-    implementation 'com.nineoldandroids:library:2.4.0'
-    implementation 'com.github.blackfizz:eazegraph:1.2.5l@aar'
 //    implementation 'org.apache.poi:poi:5.2.4'
 //    implementation 'org.apache.poi:poi-ooxml:5.2.4'
 }

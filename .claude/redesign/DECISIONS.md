@@ -72,3 +72,11 @@ Decisions taken during implementation where SPEC.md was silent or left a choice.
 - **Read / eBook / Lent** are toggle chips; Lent reveals the "Lent to" field (clearing it when switched off, as the checkbox did).
 - **Scan banner**: when opened from a scan (`ScanFlow.EXTRA_FROM_SCAN`), a glass banner says "Details filled from the ISBN. Check them and save."
 - Bottom-sheet buttons got an explicit `Widget.Lamplight.Button` style: inside a `BottomSheetDialogFragment` the theme's default button style was not applied.
+
+## Phase 7: Stats
+
+- **Numbers come from the same queries** (`getBooksNUmber`, `getBooksReadNumber`, `getBooksLentNumber`, `getBooksDigitalNumber`); the percentage keeps the old whole-number rounding down. "By shelf" uses the read-only `getCategoryCounts()` added in phase 3, so it lists empty shelves too (count 0, no bar). A non-empty shelf always gets at least a short bar.
+- **`RingProgressView`** (custom View): 124dp (fits the hero card next to the 48sp total on a 360dp phone), 10dp stroke, round cap from 12 o'clock, percent in Cormorant SemiBold 38sp with lining figures. It animates from 0 (600ms, decelerate) only the first time the screen opens, not on every return to the tab or after rotation.
+- **Background**: the photo is cropped around its upper part (the mockup's `background-position: 70% 30%`, done with an image matrix) under `ScrimView.PRESET_STATS`, which darkens or lightens towards the bottom so the cards stay readable.
+- Stats now reloads in `onResume`, so the numbers are current after adding or deleting books in another tab.
+- **EazeGraph and nineoldandroids removed** from `app/build.gradle` (the old PieChart was the only user).
