@@ -14,6 +14,15 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // API keys live in the git-ignored local.properties; missing keys become "".
+        def localProps = new Properties()
+        def localPropsFile = rootProject.file('local.properties')
+        if (localPropsFile.exists()) {
+            localPropsFile.withInputStream { localProps.load(it) }
+        }
+        buildConfigField "String", "GOOGLE_BOOKS_API_KEY",
+                "\"${localProps.getProperty('GOOGLE_BOOKS_API_KEY', '').trim()}\""
     }
 
     buildTypes {
