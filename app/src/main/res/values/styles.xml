@@ -286,4 +286,9 @@
         <item name="android:textColor">@color/lp_on_background_muted</item>
         <item name="android:maxLines">1</item>
     </style>
+
+    <!-- Chip on a sheet surface (no photo behind): track-coloured instead of glass. -->
+    <style name="Widget.Lamplight.Chip.Sheet" parent="Widget.Lamplight.Chip">
+        <item name="chipBackgroundColor">@color/chip_background_sheet</item>
+    </style>
 </resources>

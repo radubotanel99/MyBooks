@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One book in the Library grid: 2:3 cover with status markers, title, author (or shelf). -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/ripple_rounded"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingBottom="4dp">
+
+    <com.firstapp.app.views.BookCoverView
+        android:id="@+id/grid_cover"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        app:coverTitleSize="15sp"
+        app:layout_constraintDimensionRatio="2:3"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/grid_read"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_margin="6dp"
+        android:background="@drawable/bg_scan_button"
+        android:elevation="14dp"
+        android:importantForAccessibility="no"
+        android:padding="4dp"
+        android:src="@drawable/ic_check"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/grid_cover"
+        app:layout_constraintEnd_toEndOf="@id/grid_cover"
+        app:tint="@color/lp_on_primary_button" />
+
+    <TextView
+        android:id="@+id/grid_lent"
+        android:layout_width="wrap_content"
+        android:layout_height="22dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_tag"
+        android:elevation="14dp"
+        android:gravity="center"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="@string/library_lent_tag"
+        android:textAppearance="@style/TextAppearance.Lamplight.Label.Bold"
+        android:textColor="@color/lp_on_primary_button"
+        android:textSize="10sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/grid_cover"
+        app:layout_constraintEnd_toStartOf="@id/grid_read"
+        app:layout_goneMarginEnd="6dp" />
+
+    <TextView
+        android:id="@+id/grid_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:lineSpacingMultiplier="1.1"
+        android:maxLines="2"
+        android:textAppearance="@style/TextAppearance.Lamplight.Label.Bold"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/grid_cover"
+        tools:text="12 reguli de viață" />
+
+    <TextView
+        android:id="@+id/grid_subtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Lamplight.Body.Muted"
+        android:textSize="11sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/grid_title"
+        tools:text="Jordan B. Peterson" />
+</androidx.constraintlayout.widget.ConstraintLayout>

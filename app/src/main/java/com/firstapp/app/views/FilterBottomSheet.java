@@ -6,257 +6,148 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.CompoundButton;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
-import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.firstapp.app.R;
-import com.firstapp.app.activities.AddBookActivity;
 import com.firstapp.app.database.Database;
 import com.firstapp.app.helperclasses.FilterListener;
 import com.firstapp.app.objects.Category;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 
 import java.util.ArrayList;
 
+/**
+ * Library filters: author, shelf, read status, lent status. Same filter model and FilterListener
+ * callback as before; the UI uses dropdowns and chips instead of checkboxes, spinners and radio
+ * buttons ("Any" = that filter is off).
+ */
 public class FilterBottomSheet extends BottomSheetDialogFragment {
 
+    private static final String ARG_AUTHOR_ON = "authorOn";
+    private static final String ARG_CATEGORY_ON = "categoryOn";
+    private static final String ARG_READ_ON = "readOn";
+    private static final String ARG_LENT_ON = "lentOn";
+    private static final String ARG_READ_VALUE = "readValue";
+    private static final String ARG_LENT_VALUE = "lentValue";
+    private static final String ARG_AUTHOR = "author";
+    private static final String ARG_CATEGORY = "category";
+
     private FilterListener filterListener;
-    private Context context;
     private Database db;
-    private CheckBox checkAuthor, checkCategory, checkReadStatus, checkLentStatus;
-    private Spinner authorSpn, categorySpn;
-    private RadioGroup readStatusRdoGroup, lentStatusRdoGroup;
-    private RadioButton readRdBtn, unreadRdBtn, lentRdBtn, unlentRdBtn;
+    private MaterialAutoCompleteTextView authorDropdown, categoryDropdown;
+    private ChipGroup readGroup, lentGroup;
+    private final ArrayList<String> authors = new ArrayList<>();
+    private final ArrayList<String> categories = new ArrayList<>();
 
-    private boolean authorIsChecked, categoryIsChecked, readStatusIsChecked, lentStatusIsChecked,
-            readRdBtnChecked, lentRdBtnChecked;
-    private String authorSelected, categorySelected;
+    public FilterBottomSheet() {
+        // Required by the fragment framework (recreation after rotation).
+    }
 
-    public FilterBottomSheet(Context context, boolean authorIsChecked, boolean categoryIsChecked, boolean readStatusIsChecked, boolean lentStatusIsChecked, boolean readRdBtnChecked, boolean lentRdBtnChecked, String authorSelected, String categorySelected) {
-        this.context = context;
-        this.authorIsChecked = authorIsChecked;
-        this.categoryIsChecked = categoryIsChecked;
-        this.readStatusIsChecked = readStatusIsChecked;
-        this.lentStatusIsChecked = lentStatusIsChecked;
-        this.readRdBtnChecked = readRdBtnChecked;
-        this.lentRdBtnChecked = lentRdBtnChecked;
-        this.authorSelected = authorSelected;
-        this.categorySelected = categorySelected;
+    public static FilterBottomSheet newInstance(boolean authorIsChecked, boolean categoryIsChecked,
+                                                boolean readStatusIsChecked, boolean lentStatusIsChecked,
+                                                boolean readRdBtnChecked, boolean lentRdBtnChecked,
+                                                String authorSelected, String categorySelected) {
+        Bundle args = new Bundle();
+        args.putBoolean(ARG_AUTHOR_ON, authorIsChecked);
+        args.putBoolean(ARG_CATEGORY_ON, categoryIsChecked);
+        args.putBoolean(ARG_READ_ON, readStatusIsChecked);
+        args.putBoolean(ARG_LENT_ON, lentStatusIsChecked);
+        args.putBoolean(ARG_READ_VALUE, readRdBtnChecked);
+        args.putBoolean(ARG_LENT_VALUE, lentRdBtnChecked);
+        args.putString(ARG_AUTHOR, authorSelected);
+        args.putString(ARG_CATEGORY, categorySelected);
+        FilterBottomSheet sheet = new FilterBottomSheet();
+        sheet.setArguments(args);
+        return sheet;
     }
 
     @Nullable
     @Override
-    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.bottom_sheet_filter, container, false);
+        db = Database.getInstance(requireContext());
+        authorDropdown = view.findViewById(R.id.idSpnAuthor);
+        categoryDropdown = view.findViewById(R.id.idSpnCategory);
+        readGroup = view.findViewById(R.id.radioReadStatus);
+        lentGroup = view.findViewById(R.id.radioLentStatus);
 
-        initializeDatabase();
-        initializeElements(view);
-        addDataToSpinners();
-        setMainElementsCheckedOrUnchecked();
-        setSecondElementsCheckedOrUnchecked();
-        initializeMainCheckListeners(view);
-        applyButtonFunction(view);
-
+        addDataToDropdowns();
+        restoreState();
+        view.findViewById(R.id.clearButton).setOnClickListener(v -> clearSelections());
+        view.findViewById(R.id.applyButton).setOnClickListener(v -> apply());
+        SheetInsets.padForNavigationBar(view.findViewById(R.id.filter_content));
         return view;
     }
 
-    private void initializeElements(View view) {
-        checkAuthor = view.findViewById(R.id.idChkAuthor);
-        checkCategory = view.findViewById(R.id.idChkCategory);
-        checkReadStatus = view.findViewById(R.id.idChkReadStatus);
-        checkLentStatus = view.findViewById(R.id.idChkLentStatus);
-        authorSpn = view.findViewById(R.id.idSpnAuthor);
-        categorySpn = view.findViewById(R.id.idSpnCategory);
-        readStatusRdoGroup = view.findViewById(R.id.radioReadStatus);
-        lentStatusRdoGroup = view.findViewById(R.id.radioLentStatus);
-        readRdBtn = view.findViewById(R.id.rdBtnRead);
-        unreadRdBtn = view.findViewById(R.id.rdBtnUnread);
-        lentRdBtn = view.findViewById(R.id.rdBtnLent);
-        unlentRdBtn = view.findViewById(R.id.rdBtnUnlent);
-    }
-
-    private void addDataToSpinners() {
-        addDataAuthorSpinner();
-        addDataCategorySpinner();
-    }
-
-    private void setMainElementsCheckedOrUnchecked() {
-        checkAuthor.setChecked(authorIsChecked);
-        checkCategory.setChecked(categoryIsChecked);
-        checkReadStatus.setChecked(readStatusIsChecked);
-        checkLentStatus.setChecked(lentStatusIsChecked);
-    }
-
-    private void setSecondElementsCheckedOrUnchecked() {
-        setAuthorSpinnerOnVisibleOrNot();
-        setCategorySpinnerOnVisibleOrNot();
-        setReadRadioGroupOnVisibleOrNot();
-        setLentRadioGroupOnVisibleOrNot();
-    }
-
-    private void initializeMainCheckListeners(View view) {
-        authorCheckListener();
-        categoryCheckListener();
-        readCheckListener();
-        lentCheckListener();
-    }
-
-    private void readCheckListener() {
-        checkReadStatus.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
-                    readStatusRdoGroup.setVisibility(View.VISIBLE);
-                    readRdBtn.setChecked(true);
-                } else {
-                    readStatusRdoGroup.setVisibility(View.GONE);
-                }
-            }
-        });
-    }
-
-    private void lentCheckListener() {
-        checkLentStatus.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
-                    lentStatusRdoGroup.setVisibility(View.VISIBLE);
-                    lentRdBtn.setChecked(true);
-                } else {
-                    lentStatusRdoGroup.setVisibility(View.GONE);
-                }
-            }
-        });
-    }
-
-    private void authorCheckListener() {
-        checkAuthor.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
-                    authorSpn.setVisibility(View.VISIBLE);
-                    authorSpn.setSelection(0);
-                } else {
-                    authorSpn.setVisibility(View.GONE);
-                }
-            }
-        });
-    }
-
-    private void categoryCheckListener() {
-        checkCategory.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
-                    categorySpn.setVisibility(View.VISIBLE);
-                    categorySpn.setSelection(0);
-                } else {
-                    categorySpn.setVisibility(View.GONE);
-                }
-            }
-        });
-    }
-
-    private void setAuthorSpinnerOnVisibleOrNot() {
-        if (authorIsChecked) {
-            authorSpn.setVisibility(View.VISIBLE);
-            ArrayAdapter<String> adapter = (ArrayAdapter<String>) authorSpn.getAdapter();
-            int position = adapter.getPosition(authorSelected);
-            authorSpn.setSelection(position);
-        } else {
-            authorSpn.setVisibility(View.GONE);
-        }
-    }
-
-    private void setCategorySpinnerOnVisibleOrNot() {
-        if (categoryIsChecked) {
-            categorySpn.setVisibility(View.VISIBLE);
-            ArrayAdapter<String> adapter = (ArrayAdapter<String>) categorySpn.getAdapter();
-            int position = adapter.getPosition(categorySelected);
-            categorySpn.setSelection(position);
-        } else {
-            categorySpn.setVisibility(View.GONE);
-        }
-    }
-
-    private void setReadRadioGroupOnVisibleOrNot() {
-        if (readStatusIsChecked) {
-            readStatusRdoGroup.setVisibility(View.VISIBLE);
-            if (readRdBtnChecked) {
-                readRdBtn.setChecked(true);
-            } else {
-                unreadRdBtn.setChecked(true);
-            }
-        } else {
-            readStatusRdoGroup.setVisibility(View.GONE);
-        }
-    }
-
-    private void setLentRadioGroupOnVisibleOrNot() {
-        if (lentStatusIsChecked) {
-            lentStatusRdoGroup.setVisibility(View.VISIBLE);
-            if (lentRdBtnChecked) {
-                lentRdBtn.setChecked(true);
-            } else {
-                unlentRdBtn.setChecked(true);
-            }
-        } else {
-            lentStatusRdoGroup.setVisibility(View.GONE);
-        }
-    }
-
-    private void addDataAuthorSpinner() {
-        ArrayList<String> authors = db.getAuthors();
-        ArrayList<String> dropDownCategories = new ArrayList<>();
-        for (String author : authors) {
+    private void addDataToDropdowns() {
+        authors.clear();
+        authors.add(getString(R.string.filter_all_authors));
+        for (String author : db.getAuthors()) {
             if (!author.equals("")) {
-                dropDownCategories.add(author);
+                authors.add(author);
             }
         }
-        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(context, android.R.layout.simple_list_item_1, dropDownCategories);
-        arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        authorSpn.setAdapter(arrayAdapter);
-    }
+        authorDropdown.setAdapter(new ArrayAdapter<>(requireContext(), R.layout.item_dropdown, authors));
 
-    private void addDataCategorySpinner() {
-        ArrayList<Category> categories = db.allCategories();
-        ArrayList<String> dropDownCategories = new ArrayList<>();
-        for (Category cat : categories) {
-            dropDownCategories.add(cat.getName());
+        categories.clear();
+        categories.add(getString(R.string.filter_all_shelves));
+        for (Category cat : db.allCategories()) {
+            categories.add(cat.getName());
         }
-        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(context, android.R.layout.simple_list_item_1, dropDownCategories);
-        arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        categorySpn.setAdapter(arrayAdapter);
+        categoryDropdown.setAdapter(new ArrayAdapter<>(requireContext(), R.layout.item_dropdown, categories));
     }
 
-    private void applyButtonFunction(View view) {
-        Button applyButton = view.findViewById(R.id.applyButton);
-        applyButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+    private void restoreState() {
+        Bundle args = getArguments() != null ? getArguments() : new Bundle();
+        String author = args.getString(ARG_AUTHOR);
+        String category = args.getString(ARG_CATEGORY);
+        boolean authorOn = args.getBoolean(ARG_AUTHOR_ON) && authors.contains(author);
+        boolean categoryOn = args.getBoolean(ARG_CATEGORY_ON) && categories.contains(category);
+        authorDropdown.setText(authorOn ? author : authors.get(0), false);
+        categoryDropdown.setText(categoryOn ? category : categories.get(0), false);
 
-                filterListener.onFiltersApplied(checkAuthor.isChecked(), checkCategory.isChecked(), //
-                        checkReadStatus.isChecked(), checkLentStatus.isChecked(), checkReadStatus.isChecked() && readRdBtn.isChecked(),
-                        checkLentStatus.isChecked() && lentRdBtn.isChecked(), (String) authorSpn.getSelectedItem(),
-                        (String) categorySpn.getSelectedItem());
-                if (checkAuthor.isChecked() || checkCategory.isChecked() || checkReadStatus.isChecked() || checkLentStatus.isChecked()) {
-                    Toast.makeText(context, "Filters were applied successfully!", Toast.LENGTH_SHORT).show();
-                }
-                dismiss();
-            }
-        });
+        if (args.getBoolean(ARG_READ_ON)) {
+            readGroup.check(args.getBoolean(ARG_READ_VALUE) ? R.id.rdBtnRead : R.id.rdBtnUnread);
+        } else {
+            readGroup.check(R.id.rdBtnReadAny);
+        }
+        if (args.getBoolean(ARG_LENT_ON)) {
+            lentGroup.check(args.getBoolean(ARG_LENT_VALUE) ? R.id.rdBtnLent : R.id.rdBtnUnlent);
+        } else {
+            lentGroup.check(R.id.rdBtnLentAny);
+        }
     }
 
-    private void initializeDatabase() {
-        db = Database.getInstance(context);
+    private void clearSelections() {
+        authorDropdown.setText(authors.get(0), false);
+        categoryDropdown.setText(categories.get(0), false);
+        readGroup.check(R.id.rdBtnReadAny);
+        lentGroup.check(R.id.rdBtnLentAny);
+    }
+
+    private void apply() {
+        String author = authorDropdown.getText().toString();
+        String category = categoryDropdown.getText().toString();
+        boolean authorOn = !author.equals(authors.get(0)) && authors.contains(author);
+        boolean categoryOn = !category.equals(categories.get(0)) && categories.contains(category);
+        int read = readGroup.getCheckedChipId();
+        int lent = lentGroup.getCheckedChipId();
+        boolean readOn = read == R.id.rdBtnRead || read == R.id.rdBtnUnread;
+        boolean lentOn = lent == R.id.rdBtnLent || lent == R.id.rdBtnUnlent;
+
+        filterListener.onFiltersApplied(authorOn, categoryOn, readOn, lentOn,
+                readOn && read == R.id.rdBtnRead, lentOn && lent == R.id.rdBtnLent,
+                authorOn ? author : null, categoryOn ? category : null);
+        if (authorOn || categoryOn || readOn || lentOn) {
+            Toast.makeText(requireContext(), R.string.filter_applied, Toast.LENGTH_SHORT).show();
+        }
+        dismiss();
     }
 
     @Override

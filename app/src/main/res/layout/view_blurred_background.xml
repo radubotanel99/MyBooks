@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Blurred photo background (Library, Add/Edit, Shelves, Settings): the bg_lamplight photo,
+    blurred once by BlurHelper, under a flat lp_bg_overlay. Lives in the BlurTarget so glass
+    panels on the screen can blur it too.
+-->
+<eightbitlab.com.blurview.BlurTarget xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@id/blur_target"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/blurred_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <View
+        android:id="@+id/blurred_background_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/lp_bg_overlay" />
+</eightbitlab.com.blurview.BlurTarget>

@@ -2,6 +2,7 @@ package com.firstapp.app.activities;
 
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.graphics.PorterDuff;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -19,6 +20,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.firstapp.app.R;
+import com.firstapp.app.helperclasses.BlurHelper;
 import com.firstapp.app.helperclasses.ScanFlow;
 import com.firstapp.app.views.AddBookSheet;
 
@@ -195,6 +197,17 @@ public class AbstractActivity extends AppCompatActivity {
                 view.getPaddingBottom(), margin};
         view.setTag(R.id.lp_inset_original, original);
         return original;
+    }
+
+    /** Blurred bg_lamplight photo for screens that include view_blurred_background. */
+    protected void showBlurredBackground() {
+        ImageView background = findViewById(R.id.blurred_background);
+        if (background == null) return;
+        BlurHelper.showBlurredResource(background, R.drawable.bg_lamplight);
+        if (isNightMode()) {
+            // Mockup: brightness(.55) on the blurred photo in dark mode.
+            background.setColorFilter(0xFF8C8C8C, PorterDuff.Mode.MULTIPLY);
+        }
     }
 
     /** Back to Home, closing the screens above it. */
