@@ -5,5 +5,8 @@ package com.firstapp.app.helperclasses.lookup;
  * imagePath; {@link BookLookupOrchestrator} downloads it and replaces it with the local file path.
  */
 public interface BookLookupSource {
+    /** Shown to the user while this source is searched: "Searching " + name() + "…". */
+    String name();
+
     void lookup(String isbn, BookLookupCallback callback);
 }

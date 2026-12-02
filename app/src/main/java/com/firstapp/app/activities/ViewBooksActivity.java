@@ -24,6 +24,7 @@ import android.widget.ImageButton;
 import android.widget.PopupMenu;
 import android.widget.PopupWindow;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.firstapp.app.R;
@@ -48,6 +49,8 @@ public class ViewBooksActivity extends AbstractActivity implements FilterListene
     private RecyclerView booksRV;
     private ImageButton addBookButton, scanBtn, filterButton;
     private BookLookupOrchestrator lookupOrchestrator;
+    private AlertDialog lookupDialog;
+    private TextView lookupStatusTxt;
     private EditText searchEditText;
 
     private boolean authorFilterIsChecked, categoryFilterIsChecked, readFilterIsChecked, lentFilterIsChecked,
@@ -141,9 +144,14 @@ public class ViewBooksActivity extends AbstractActivity implements FilterListene
 
     ActivityResultLauncher<ScanOptions> barLauncher = registerForActivityResult(new ScanContract(), result -> {
         if (result.getContents() == null) return;
-        lookupOrchestrator.lookup(result.getContents(), new BookLookupCallback() {
+        String isbn = result.getContents();
+        showLookupDialog(isbn);
+        lookupOrchestrator.lookup(isbn, message -> {
+            if (lookupStatusTxt != null) lookupStatusTxt.setText(message);
+        }, new BookLookupCallback() {
             @Override
             public void onBookFound(Book book) {
+                dismissLookupDialog();
                 Intent intent = new Intent(ViewBooksActivity.this, AddBookActivity.class);
                 intent.putExtra("BOOK_TO_EDIT", book);
                 startActivity(intent);
@@ -151,6 +159,8 @@ public class ViewBooksActivity extends AbstractActivity implements FilterListene
 
             @Override
             public void onNotFound() {
+                dismissLookupDialog();
+                if (isFinishing()) return;
                 new AlertDialog.Builder(ViewBooksActivity.this)
                         .setMessage("Sorry, we didn't find a book with that ISBN. You have to add the book manually.")
                         .setPositiveButton("OK", null)
@@ -158,6 +168,37 @@ public class ViewBooksActivity extends AbstractActivity implements FilterListene
             }
         });
     });
+
+    /** Spinner + current step while a scanned ISBN is looked up; Cancel stops the lookup. */
+    private void showLookupDialog(String isbn) {
+        dismissLookupDialog();
+        View view = getLayoutInflater().inflate(R.layout.dialog_lookup_progress, null);
+        lookupStatusTxt = view.findViewById(R.id.idTxtLookupStatus);
+        TextView isbnTxt = view.findViewById(R.id.idTxtLookupIsbn);
+        isbnTxt.setText("ISBN " + isbn);
+        lookupDialog = new AlertDialog.Builder(this)
+                .setTitle("Looking up the book")
+                .setView(view)
+                .setNegativeButton("Cancel", (dialog, which) -> {
+                    lookupOrchestrator.cancel();
+                    lookupStatusTxt = null;
+                })
+                .setCancelable(false)
+                .show();
+    }
+
+    private void dismissLookupDialog() {
+        if (lookupDialog != null && lookupDialog.isShowing()) lookupDialog.dismiss();
+        lookupDialog = null;
+        lookupStatusTxt = null;
+    }
+
+    @Override
+    protected void onDestroy() {
+        lookupOrchestrator.cancel();
+        dismissLookupDialog();
+        super.onDestroy();
+    }
 
     @Override
     public void onFiltersApplied(boolean authorChecked, boolean categoryChecked, boolean readChecked, boolean lentChecked,

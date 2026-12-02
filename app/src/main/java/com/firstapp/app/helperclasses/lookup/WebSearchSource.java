@@ -68,8 +68,12 @@ public class WebSearchSource implements BookLookupSource {
     }
 
     @Override
+    public String name() {
+        return "the web";
+    }
+
+    @Override
     public void lookup(String isbn, BookLookupCallback callback) {
-        Toast.makeText(context, "Searching the web…", Toast.LENGTH_SHORT).show();
         EXECUTOR.execute(() -> {
             PageInfo page = findBookPage(isbn, false);
             mainHandler.post(() -> {
@@ -88,7 +92,6 @@ public class WebSearchSource implements BookLookupSource {
 
     /** Looks only for a cover image, for books another source found without one. */
     public void findCover(String isbn, CoverCallback callback) {
-        Toast.makeText(context, "Searching the web for a cover…", Toast.LENGTH_SHORT).show();
         EXECUTOR.execute(() -> {
             PageInfo page = findBookPage(isbn, true);
             mainHandler.post(() -> callback.onCover(page == null ? "" : page.imageUrl));

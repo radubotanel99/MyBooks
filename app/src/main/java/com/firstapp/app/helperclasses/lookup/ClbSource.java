@@ -24,6 +24,11 @@ public class ClbSource implements BookLookupSource {
     }
 
     @Override
+    public String name() {
+        return "clb.ro";
+    }
+
+    @Override
     public void lookup(String isbn, BookLookupCallback callback) {
         RequestQueue queue = Volley.newRequestQueue(context);
         StringRequest searchRequest = new StringRequest(com.android.volley.Request.Method.GET, SEARCH_URL + isbn,

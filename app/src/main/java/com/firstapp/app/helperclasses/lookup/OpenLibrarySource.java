@@ -22,6 +22,11 @@ public class OpenLibrarySource implements BookLookupSource {
     }
 
     @Override
+    public String name() {
+        return "Open Library";
+    }
+
+    @Override
     public void lookup(String isbn, BookLookupCallback callback) {
         String url = "https://openlibrary.org/api/books?bibkeys=ISBN:" + isbn + "&format=json&jscmd=data";
         RequestQueue queue = Volley.newRequestQueue(context);

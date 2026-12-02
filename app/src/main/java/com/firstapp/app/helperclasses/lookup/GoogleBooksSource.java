@@ -26,6 +26,11 @@ public class GoogleBooksSource implements BookLookupSource {
     }
 
     @Override
+    public String name() {
+        return "Google Books";
+    }
+
+    @Override
     public void lookup(String isbn, BookLookupCallback callback) {
         String url = "https://www.googleapis.com/books/v1/volumes?q=isbn:" + isbn;
         if (!BuildConfig.GOOGLE_BOOKS_API_KEY.isEmpty()) {
