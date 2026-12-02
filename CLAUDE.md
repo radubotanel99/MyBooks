@@ -66,3 +66,10 @@ Schema migrations live in `Database.onUpgrade`. Note: `isbn` is never written fr
 - `getFilteredBooks` builds raw SQL by string concatenation (no parameterization for author/category values) — avoid extending this pattern.
 - `BookManager.getInstance()` synchronizes on `CategoryManager.class` by mistake (copy-paste bug) — harmless but worth noting.
 - `Database.addNewBook` opens a `getReadableDatabase()` for a write operation — SQLite silently upgrades it, but prefer `getWritableDatabase()` for writes.
+- **Scanning a book you already own (known, not fixed yet):**
+  - The lookup never checks the database first, so it searches every source (possibly a Tavily search and a cover download) even for a book you own.
+  - A scanned book has id 0, so saving goes through `addBook()`, never `updateBook()`. Existing books are never updated from a scan, and their copies count is not increased.
+  - The only duplicate check is `getDuplicate(title, author, publisher, pages)`: an exact, case- and diacritic-sensitive match on all four fields. On a match, the save is refused ("You already have this book!"). Any difference (another source's author spelling, an edited title, a different page count) adds a second copy of the book.
+  - The ISBN is known at scan time but never saved (see the schema note), so it cannot be used to recognise the book.
+  - When the save is refused, the cover downloaded for the scan stays in `books_Images/`, unused.
+  - Suggested fix (not decided yet): save the ISBN for scanned books; right after a scan, check the library by ISBN, or by title + author ignoring case and diacritics, before any lookup. On a match, offer: open the existing book / add another copy (copies + 1) / cancel.
