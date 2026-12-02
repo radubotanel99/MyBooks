@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A shelf on Home: glass pill with the name and its count in the accent colour. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_chip_glass"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="44dp"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:textAppearance="@style/TextAppearance.Lamplight.Body"
+    android:textSize="13sp" />

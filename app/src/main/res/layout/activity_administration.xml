@@ -1,120 +1,280 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Home (mockups: Main.dc.html dark, AL-Home.dc.html light). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/new_open"
     tools:context=".activities.AdministrationActivity">
 
-    <!-- Title -->
-    <TextView
-        android:id="@+id/titleTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:fontFamily="casual"
-        android:text="HOME"
-        android:textColor="#000000"
-        android:textSize="60sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <eightbitlab.com.blurview.BlurTarget
+        android:id="@id/blur_target"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-    <!-- Left Column Buttons -->
-    <Button
-        android:id="@+id/myBooksBtn"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@android:color/black"
-        android:text="My Books"
-        android:textColor="#FFFFFF"
-        app:layout_constraintWidth_percent="0.4"
-        app:layout_constraintTop_toBottomOf="@+id/titleTextView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical"
-        android:layout_marginTop="75dp"
-        app:layout_constraintHorizontal_bias="0.5" />
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/bg_lamplight" />
 
-    <Button
-        android:id="@+id/addBookBtn"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@android:color/black"
-        android:text="Add Book"
-        android:textColor="#FFFFFF"
-        app:layout_constraintWidth_percent="0.4"
-        app:layout_constraintTop_toBottomOf="@+id/myBooksBtn"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical"
-        android:layout_marginTop="8dp"
-        app:layout_constraintHorizontal_bias="0.5" />
+        <com.firstapp.app.views.ScrimView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </eightbitlab.com.blurview.BlurTarget>
 
-    <Button
-        android:id="@+id/statsBtn"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@android:color/black"
-        android:text="Stats"
-        android:textColor="#FFFFFF"
-        app:layout_constraintWidth_percent="0.4"
-        app:layout_constraintTop_toBottomOf="@+id/addBookBtn"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical"
-        android:layout_marginTop="8dp"
-        app:layout_constraintHorizontal_bias="0.5" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true">
 
-    <!-- Right Column Buttons -->
-    <Button
-        android:id="@+id/allCategoriesBtn"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@android:color/black"
-        android:text="Categories"
-        android:textColor="#FFFFFF"
-        app:layout_constraintWidth_percent="0.4"
-        app:layout_constraintTop_toBottomOf="@+id/titleTextView"
-        app:layout_constraintStart_toEndOf="@+id/guidelineVertical"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="75dp"
-        app:layout_constraintHorizontal_bias="0.5" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/lp_screen_padding"
+            android:paddingTop="@dimen/lp_top_padding"
+            android:paddingEnd="@dimen/lp_screen_padding"
+            android:paddingBottom="@dimen/lp_nav_clearance"
+            android:tag="inset_both">
 
-    <Button
-        android:id="@+id/addCategoryBtn"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@android:color/black"
-        android:text="Add Category"
-        android:textColor="#FFFFFF"
-        app:layout_constraintWidth_percent="0.4"
-        app:layout_constraintTop_toBottomOf="@+id/allCategoriesBtn"
-        app:layout_constraintStart_toEndOf="@+id/guidelineVertical"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"
-        app:layout_constraintHorizontal_bias="0.5" />
+            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
-    <Button
-        android:id="@+id/importExportBtn"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@android:color/black"
-        android:text="Settings"
-        android:textColor="#FFFFFF"
-        app:layout_constraintWidth_percent="0.4"
-        app:layout_constraintTop_toBottomOf="@+id/addCategoryBtn"
-        app:layout_constraintStart_toEndOf="@+id/guidelineVertical"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"
-        app:layout_constraintHorizontal_bias="0.5" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-    <!-- Vertical guideline for dividing the screen into two columns -->
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guidelineVertical"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.5" />
+                    <TextView
+                        android:id="@+id/home_greeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:textAppearance="@style/TextAppearance.Lamplight.Overline"
+                        tools:text="Good evening, Radu" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/home_title"
+                        android:textAppearance="@style/TextAppearance.Lamplight.Display"
+                        android:textSize="46sp" />
+                </LinearLayout>
+
+                <com.firstapp.app.views.GlassPanel
+                    android:id="@+id/home_search"
+                    style="@style/Lamplight.CircleButton"
+                    android:contentDescription="@string/action_search">
+
+                    <ImageView
+                        style="@style/Lamplight.CircleButton.Icon"
+                        android:src="@drawable/ic_search" />
+                </com.firstapp.app.views.GlassPanel>
+            </LinearLayout>
+
+            <!-- Library with books -->
+            <LinearLayout
+                android:id="@+id/home_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical">
+
+                <!-- Summary card -->
+                <com.firstapp.app.views.GlassPanel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="76dp"
+                    app:glassCornerRadius="@dimen/lp_radius_card">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="20dp"
+                        android:paddingTop="18dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="18dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:baselineAligned="true"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/home_total"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Lamplight.Number"
+                                tools:text="84" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:text="@string/home_books_on_shelves"
+                                android:textAppearance="@style/TextAppearance.Lamplight.Body.Muted"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/home_percent"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Lamplight.Label.Bold"
+                                android:textColor="@color/lp_accent"
+                                tools:text="29% read" />
+                        </LinearLayout>
+
+                        <ProgressBar
+                            android:id="@+id/home_progress"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="4dp"
+                            android:layout_marginTop="14dp"
+                            android:max="100"
+                            android:progressDrawable="@drawable/bg_progress_track"
+                            tools:progress="29" />
+
+                        <TextView
+                            android:id="@+id/home_breakdown"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:textAppearance="@style/TextAppearance.Lamplight.Body.Muted"
+                            tools:text="25 read    59 waiting    3 lent out" />
+                    </LinearLayout>
+                </com.firstapp.app.views.GlassPanel>
+
+                <!-- Recently added -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/lp_section_gap"
+                    android:baselineAligned="true"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/home_recently_added"
+                        android:textAppearance="@style/TextAppearance.Lamplight.Section" />
+
+                    <TextView
+                        android:id="@+id/home_see_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/ripple_rounded"
+                        android:gravity="center"
+                        android:minHeight="44dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="4dp"
+                        android:text="@string/home_see_all"
+                        android:textAppearance="@style/TextAppearance.Lamplight.Label.Bold"
+                        android:textColor="@color/lp_accent" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/home_recent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-22dp"
+                    android:layout_marginEnd="-22dp"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false"
+                    android:orientation="horizontal"
+                    android:overScrollMode="never"
+                    android:paddingStart="@dimen/lp_screen_padding"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="0dp"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+                <!-- Shelves -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/home_shelves"
+                    android:textAppearance="@style/TextAppearance.Lamplight.Section" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/home_shelves"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:chipSpacingHorizontal="8dp"
+                    app:chipSpacingVertical="8dp" />
+
+                <TextView
+                    android:id="@+id/home_no_shelves"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/home_no_shelves"
+                    android:textAppearance="@style/TextAppearance.Lamplight.Body.Muted"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Empty library -->
+            <com.firstapp.app.views.GlassPanel
+                android:id="@+id/home_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="76dp"
+                android:visibility="gone"
+                app:glassCornerRadius="@dimen/lp_radius_card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/home_empty_title"
+                        android:textAppearance="@style/TextAppearance.Lamplight.Display"
+                        android:textSize="32sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="@string/home_empty_body"
+                        android:textAppearance="@style/TextAppearance.Lamplight.Body.Muted"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/home_empty_scan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:text="@string/home_empty_button"
+                        app:icon="@drawable/ic_scan"
+                        app:iconGravity="textStart" />
+                </LinearLayout>
+            </com.firstapp.app.views.GlassPanel>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include layout="@layout/view_bottom_nav" />
+</FrameLayout>

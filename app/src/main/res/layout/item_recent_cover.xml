@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One cover in Home's "Recently added" row. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingTop="2dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="20dp">
+
+    <com.firstapp.app.views.BookCoverView
+        android:id="@+id/cover"
+        android:layout_width="104dp"
+        android:layout_height="156dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="@drawable/ripple_rounded" />
+</FrameLayout>

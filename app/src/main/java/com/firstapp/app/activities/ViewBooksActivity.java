@@ -45,6 +45,10 @@ import java.util.Locale;
 
 public class ViewBooksActivity extends AbstractActivity implements FilterListener {
 
+    public static final String EXTRA_CATEGORY = "EXTRA_CATEGORY";
+    public static final String EXTRA_FOCUS_SEARCH = "EXTRA_FOCUS_SEARCH";
+    public static final String EXTRA_CLEAR_FILTERS = "EXTRA_CLEAR_FILTERS";
+
     private ArrayList<Book> booksArrayList;
     private Database db;
     private BookView bookView;

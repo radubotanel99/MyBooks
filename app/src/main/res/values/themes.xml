@@ -28,8 +28,21 @@
         <item name="android:textColorLink">@color/lp_accent</item>
         <item name="android:textColorHighlight">@color/lp_glass_track</item>
 
-        <item name="android:fontFamily">@font/manrope_regular</item>
-        <item name="fontFamily">@font/manrope_regular</item>
+        <!-- Default font: Manrope through the default text appearances. (A theme-level fontFamily
+             would override every TextView's textAppearance, including the serif headings.) -->
+        <item name="android:textAppearanceSmall">@style/TextAppearance.Lamplight.Body</item>
+        <item name="android:textAppearanceMedium">@style/TextAppearance.Lamplight.Body</item>
+        <item name="android:textAppearanceLarge">@style/TextAppearance.Lamplight.Body</item>
+        <item name="android:textAppearanceMediumInverse">@style/TextAppearance.Lamplight.Body</item>
+        <item name="android:textAppearanceListItem">@style/TextAppearance.Lamplight.Body</item>
+        <item name="android:textAppearanceListItemSmall">@style/TextAppearance.Lamplight.Body</item>
+        <item name="textAppearanceBody1">@style/TextAppearance.Lamplight.Body</item>
+        <item name="textAppearanceBody2">@style/TextAppearance.Lamplight.Body</item>
+        <item name="textAppearanceSubtitle1">@style/TextAppearance.Lamplight.Body</item>
+        <item name="textAppearanceSubtitle2">@style/TextAppearance.Lamplight.Label</item>
+        <item name="textAppearanceCaption">@style/TextAppearance.Lamplight.Body.Muted</item>
+        <item name="textAppearanceButton">@style/TextAppearance.Lamplight.Button</item>
+        <item name="textAppearanceHeadline6">@style/TextAppearance.Lamplight.Section</item>
 
         <!-- Edge-to-edge: screens draw under transparent system bars and pad themselves. -->
         <item name="android:statusBarColor">@color/lp_transparent</item>
@@ -65,8 +78,6 @@
         <item name="buttonBarPositiveButtonStyle">@style/Widget.Lamplight.Button.Text</item>
         <item name="buttonBarNegativeButtonStyle">@style/Widget.Lamplight.Button.Text.Muted</item>
         <item name="buttonBarNeutralButtonStyle">@style/Widget.Lamplight.Button.Text.Muted</item>
-        <item name="android:fontFamily">@font/manrope_regular</item>
-        <item name="fontFamily">@font/manrope_regular</item>
     </style>
 
     <style name="ShapeAppearance.Lamplight.Dialog" parent="">
@@ -94,8 +105,6 @@
         <item name="colorPrimary">@color/lp_primary_button</item>
         <item name="colorOnPrimary">@color/lp_on_primary_button</item>
         <item name="colorAccent">@color/lp_accent</item>
-        <item name="android:fontFamily">@font/manrope_regular</item>
-        <item name="fontFamily">@font/manrope_regular</item>
     </style>
 
     <style name="Widget.Lamplight.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">

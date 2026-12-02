@@ -248,6 +248,44 @@ public class BookManager {
         return value == null ? "" : value;
     }
 
+    /** Newest books first (highest id), at most {@code limit}. Read-only. */
+    public ArrayList<Book> getRecentBooks(SQLiteDatabase db, int limit) {
+        ArrayList<Book> books = new ArrayList<>();
+        try (Cursor cursor = db.query(TABLE_NAME, null, null, null, null, null,
+                ID_COL + " DESC", String.valueOf(Math.max(0, limit)))) {
+            while (cursor.moveToNext()) {
+                books.add(createBookFromCursor(cursor));
+            }
+        }
+        return books;
+    }
+
+    /** The book with this id, or null. Read-only, parameterized. */
+    public Book getBook(SQLiteDatabase db, int id) {
+        try (Cursor cursor = db.query(TABLE_NAME, null, ID_COL + "=?",
+                new String[]{String.valueOf(id)}, null, null, null)) {
+            return cursor.moveToFirst() ? createBookFromCursor(cursor) : null;
+        }
+    }
+
+    /**
+     * Every category with its number of books, largest first (then by name). Categories without
+     * books are included with 0. Read-only aggregate query, no user input in the SQL.
+     */
+    public java.util.LinkedHashMap<String, Integer> getCategoryCounts(SQLiteDatabase db) {
+        java.util.LinkedHashMap<String, Integer> counts = new java.util.LinkedHashMap<>();
+        String query = "SELECT c.name, COUNT(b." + ID_COL + ") AS n FROM category c"
+                + " LEFT JOIN " + TABLE_NAME + " b ON b." + CATEGORY_COL + " = c.name"
+                + " GROUP BY c.id, c.name ORDER BY n DESC, c.name COLLATE NOCASE";
+        try (Cursor cursor = db.rawQuery(query, null)) {
+            while (cursor.moveToNext()) {
+                String name = cursor.getString(0);
+                if (name != null) counts.put(name, cursor.getInt(1));
+            }
+        }
+        return counts;
+    }
+
     public ArrayList<String> getAuthors(SQLiteDatabase db) {
         ArrayList<String> authorsList = new ArrayList<>();
         String query = "SELECT DISTINCT " + AUTHOR_COL + " FROM " + TABLE_NAME + " order by " + AUTHOR_COL;

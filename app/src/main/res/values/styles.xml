@@ -33,6 +33,7 @@
         <item name="android:textSize">44sp</item>
         <item name="android:textColor">@color/lp_on_background</item>
         <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFeatureSettings">lnum</item>
     </style>
 
     <style name="TextAppearance.Lamplight.Body" parent="TextAppearance.AppCompat">

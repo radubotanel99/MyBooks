@@ -167,6 +167,21 @@ public class Database extends SQLiteOpenHelper {
         return bookManager.getDuplicate(db, title, author, publisher, pageCount);
     }
 
+    /** The newest books (highest id first), at most limit. */
+    public ArrayList<Book> getRecentBooks(int limit) {
+        return bookManager.getRecentBooks(getReadableDatabase(), limit);
+    }
+
+    /** One book by id, or null if it no longer exists. */
+    public Book getBook(int id) {
+        return bookManager.getBook(getReadableDatabase(), id);
+    }
+
+    /** Category name → number of books, largest first; empty categories included. */
+    public java.util.LinkedHashMap<String, Integer> getCategoryCounts() {
+        return bookManager.getCategoryCounts(getReadableDatabase());
+    }
+
     public Book findBook(String title, String author, String category, String publisher) {
         SQLiteDatabase db = this.getReadableDatabase();
         return bookManager.findBook(db, title, author, category, publisher);
