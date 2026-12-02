@@ -44,7 +44,7 @@ public class CategoryView extends RecyclerView.Adapter<CategoryView.ViewHolder>{
 
     @Override
     public void onBindViewHolder(@NonNull CategoryView.ViewHolder holder, int position) {
-        db = new Database(context);
+        db = Database.getInstance(context);
         Category modal = categoriesArrayList.get(position);
         holder.categoryNameTV.setText(modal.getName());
         holder.idTVBooksNumber.setText("Books: " + String.valueOf(db.booksNumber(modal.getName())));

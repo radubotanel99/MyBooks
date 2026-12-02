@@ -30,7 +30,7 @@ public class ViewOneBookActivity extends AbstractActivity {
             pagesTextView, digitalTextView, lentTextView, readTextView;
     private ImageView bookImageView;
     private ImageButton deleteBookButton, editBookButton;
-    private Database db = new Database(ViewOneBookActivity.this);
+    private Database db;
     private int idBook;
     private String title, author, description, lentTo, category, publishedDate, publisher;
     private int copies, pages;
@@ -40,6 +40,7 @@ public class ViewOneBookActivity extends AbstractActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        db = Database.getInstance(this);
         setContentView(R.layout.activity_view_one_book);
 
         initializeViews();

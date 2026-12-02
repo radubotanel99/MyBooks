@@ -189,7 +189,7 @@ public class AddBookActivity extends AbstractActivity {
     }
 
     private void initializeDatabase() {
-        db = new Database(AddBookActivity.this);
+        db = Database.getInstance(AddBookActivity.this);
     }
 
     private void initializeCategorySpinner() {

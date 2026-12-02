@@ -60,7 +60,7 @@ public class ViewBooksActivity extends AbstractActivity implements FilterListene
         setContentView(R.layout.activity_view_books);
 
         booksArrayList = new ArrayList<>();
-        db = new Database(ViewBooksActivity.this);
+        db = Database.getInstance(ViewBooksActivity.this);
         lookupOrchestrator = new BookLookupOrchestrator(this);
         booksArrayList = db.allBooks();
         bookView = new BookView(booksArrayList, ViewBooksActivity.this);

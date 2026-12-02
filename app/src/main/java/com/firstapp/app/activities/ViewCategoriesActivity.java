@@ -30,7 +30,7 @@ public class ViewCategoriesActivity extends AbstractActivity {
         setContentView(R.layout.activity_view_categories);
 
         categoriesArrayList = new ArrayList<>();
-        db = new Database(ViewCategoriesActivity.this);
+        db = Database.getInstance(ViewCategoriesActivity.this);
         categoriesArrayList = db.allCategories();
 
         categoryView = new CategoryView(categoriesArrayList, ViewCategoriesActivity.this);

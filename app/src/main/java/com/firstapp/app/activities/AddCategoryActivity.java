@@ -25,7 +25,7 @@ public class AddCategoryActivity extends AbstractActivity {
 
         categoryNameEdt = findViewById(R.id.idEdtCategoryName);
         addCategoryBtn = findViewById(R.id.idBtnAddCategory);
-        db = new Database(AddCategoryActivity.this);
+        db = Database.getInstance(AddCategoryActivity.this);
 
         addCategoryBtn.setOnClickListener(new View.OnClickListener() {
             @Override

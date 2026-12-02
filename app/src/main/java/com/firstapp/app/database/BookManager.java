@@ -235,7 +235,6 @@ public class BookManager {
             } while (cursor.moveToNext());
         }
         cursor.close();
-        db.close();
         return authorsList;
     }
 

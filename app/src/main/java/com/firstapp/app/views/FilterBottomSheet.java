@@ -256,7 +256,7 @@ public class FilterBottomSheet extends BottomSheetDialogFragment {
     }
 
     private void initializeDatabase() {
-        db = new Database(context);
+        db = Database.getInstance(context);
     }
 
     @Override

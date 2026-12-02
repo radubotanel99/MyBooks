@@ -41,6 +41,7 @@ public class MainActivity extends AbstractActivity {
             }
         });
         MainActivity.context = getApplicationContext();
+        Database.getInstance(this);
     }
 
     public void openAdministrationActivity() {

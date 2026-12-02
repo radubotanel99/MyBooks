@@ -19,7 +19,7 @@ public class Database extends SQLiteOpenHelper {
     private static volatile Database INSTANCE = null;
 
     public Database(Context context) {
-        super(context, DB_NAME, null, DB_VERSION);
+        super(context.getApplicationContext(), DB_NAME, null, DB_VERSION);
     }
 
     public static Database getInstance(Context context) {
@@ -27,6 +27,7 @@ public class Database extends SQLiteOpenHelper {
             synchronized (Database.class) {
                 if (INSTANCE == null) {
                     INSTANCE = new Database(context);
+                    INSTANCE.getWritableDatabase();
                 }
             }
         }
@@ -75,7 +76,6 @@ public class Database extends SQLiteOpenHelper {
     public void addNewCategory(String categoryName) {
         SQLiteDatabase db = this.getWritableDatabase();
         categoryManager.addNewCategory(categoryName, db);
-        db.close();
     }
 
     public ArrayList<Category> allCategories() {
@@ -94,7 +94,6 @@ public class Database extends SQLiteOpenHelper {
                            boolean read, String imagePath) {
         SQLiteDatabase db = this.getReadableDatabase();
         bookManager.addNewBook(db, title, author, publisher, category, description, copies, lentTo, publishedDate, numberOfPages, digital, lent, read, imagePath);
-        db.close();
     }
 
     public ArrayList<Book> allBooks() {
@@ -105,7 +104,6 @@ public class Database extends SQLiteOpenHelper {
     public void deleteBook(int idBook) {
         SQLiteDatabase db = this.getReadableDatabase();
         bookManager.deleteBook(db, idBook);
-        db.close();
     }
 
     public void updateBook(int id, String updatedTitle, String updatedAuthor, String category, String updatedDescription,
@@ -116,7 +114,6 @@ public class Database extends SQLiteOpenHelper {
         bookManager.updateBook(db, id, updatedTitle, updatedAuthor, category, updatedDescription, updatedCopies,
                 updatedLentTo, updatedPublisher, updatedPublishedDate, updatedPages, updatedIsDigital, updateIsLent,
                 updateIsRent, updatedImagePath);
-        db.close();
     }
 
     public int getCategoryId(String category) {
@@ -127,7 +124,6 @@ public class Database extends SQLiteOpenHelper {
     public void deleteCategory(String name) {
         SQLiteDatabase db = this.getReadableDatabase();
         categoryManager.deleteCategory(db, name);
-        db.close();
     }
 
     public boolean hasBooksInCategory(String categoryName) {
@@ -144,7 +140,6 @@ public class Database extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getWritableDatabase();
         dropTables(db);
         onCreate(db);
-        db.close();
     }
 
     public int getBooksNUmber() {
