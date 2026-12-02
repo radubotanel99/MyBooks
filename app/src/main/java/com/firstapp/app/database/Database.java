@@ -167,6 +167,11 @@ public class Database extends SQLiteOpenHelper {
         return bookManager.getDuplicate(db, title, author, publisher, pageCount);
     }
 
+    public Book findBook(String title, String author, String category, String publisher) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return bookManager.findBook(db, title, author, category, publisher);
+    }
+
     public void alterDatabase() {
 //        SQLiteDatabase db = getWritableDatabase();
 //        db.execSQL("DELETE FROM book WHERE id is NULL");

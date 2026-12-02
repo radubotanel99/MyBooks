@@ -41,13 +41,20 @@ public class CSVReaderHelper {
             }
 
             Database db = Database.getInstance(context);
+            int added = 0;
+            int updated = 0;
             // Iterate over each row
             String[] nextLine;
             while ((nextLine = csvReader.readNext()) != null) {
                 Map<String, String> headerMapping = determineHeaderMapping(headers, nextLine);
-                createBookFromRow(nextLine, headerMapping, db);
+                if (importBookFromRow(headerMapping, db)) {
+                    updated++;
+                } else {
+                    added++;
+                }
             }
-            Toast.makeText(context, "The books were added successfully!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, "Import finished: " + added + " added, " + updated + " updated.",
+                    Toast.LENGTH_SHORT).show();
         } catch (CsvValidationException e) {
             e.printStackTrace();
         } catch (IOException e) {
@@ -60,75 +67,102 @@ public class CSVReaderHelper {
         // Assuming headers and dataRow are provided by the user
         for (int i = 0; i < headers.length; i++) {
             String header = headers[i].toLowerCase().trim();
-            String data = row[i];
+            String data = i < row.length ? row[i] : "";
             headerMapping.put(header, data);
         }
         return headerMapping;
     }
 
-    private void createBookFromRow(String[] row, Map<String, String> headerMapping, Database db) {
-        Book newBook = new Book();
+    /**
+     * Imports one CSV row. A book counts as already existing when its title, author, category and
+     * publisher all match; in that case it is updated with the file's values, otherwise it is added.
+     * Columns the file does not have (e.g. copies, cover image) keep the existing book's values.
+     *
+     * @return true if an existing book was updated, false if a new book was added
+     */
+    private boolean importBookFromRow(Map<String, String> headerMapping, Database db) {
+        // Resolve the identifying fields first, so the existing book (if any) can be found.
+        String title = valueOrEmpty(headerMapping.get(TITLE));
+        String author = valueOrEmpty(headerMapping.get(AUTHOR));
+        String publisher = valueOrEmpty(headerMapping.get(PUBLISHER));
+        String category = valueOrEmpty(headerMapping.get(CATEGORY));
+        if (category.isEmpty()) {
+            category = PERSONAL_BOOKS;
+        }
+        int categoryId = db.getCategoryId(category);
+        if (categoryId == 0 || categoryId == -1) {
+            db.addNewCategory(category);
+        }
+
+        Book existing = db.findBook(title, author, category, publisher);
+        Book book = existing != null ? existing : new Book();
+        book.setTitle(title);
+        book.setAuthor(new Author(author));
+        book.setPublisher(publisher);
+        book.setCategory(new Category(category));
+
         for (Map.Entry<String, String> entry : headerMapping.entrySet()) {
             String header = entry.getKey();
             String data = entry.getValue();
-
-            if (header != null) {
-
-                switch (header) {
-                    case TITLE:
-                        newBook.setTitle(data);
-                        break;
-                    case CATEGORY:
-                        Category newCategory = new Category(data);
-                        if (null ==newCategory.getName() || newCategory.getName().equals("")) {
-                            newCategory = new Category(PERSONAL_BOOKS);
-                        }
-                        if (db.getCategoryId(newCategory.getName()) == 0 || db.getCategoryId(newCategory.getName()) == -1) {
-                            db.addNewCategory(newCategory.getName());
-                        }
-                        newBook.setCategory(newCategory);
-                        break;
-                    case AUTHOR:
-                        Author newAuthor = new Author(data);
-                        newBook.setAuthor(newAuthor);
-                        break;
-                    case PUBLISHER:
-                        newBook.setPublisher(data);
-                        break;
-                    case DESCRIPTION:
-                        newBook.setDescription(data);
-                        break;
-                    case COPIES:
-                        newBook.setCopies(Integer.parseInt(data));
-                        break;
-                    case "lentto":
-                        newBook.setLentTo(data);
-                        break;
-                    case "publisheddate":
-
-                        newBook.setPublishedDate(data);
-                        break;
-                    case "pagecount":
-                        newBook.setPages(Integer.parseInt(data));
-                        break;
-                    case "isdigital":
-                        newBook.setDigital("1".equals(data));
-                        break;
-                    case "islent":
-                        newBook.setLent("1".equals(data));
-                        break;
-                    case "isread":
-                        newBook.setRead("1".equals(data));
-                        break;
-                    default:
-                        break;
-                }
+            if (header == null) {
+                continue;
+            }
+            switch (header) {
+                case DESCRIPTION:
+                    book.setDescription(data);
+                    break;
+                case COPIES:
+                    book.setCopies(parseIntOr(data, book.getCopies()));
+                    break;
+                case "lentto":
+                    book.setLentTo(data);
+                    break;
+                case "publisheddate":
+                    book.setPublishedDate(data);
+                    break;
+                case "pagecount":
+                    book.setPages(parseIntOr(data, book.getPages()));
+                    break;
+                case "isdigital":
+                    book.setDigital("1".equals(data));
+                    break;
+                case "islent":
+                    book.setLent("1".equals(data));
+                    break;
+                case "isread":
+                    book.setRead("1".equals(data));
+                    break;
+                default:
+                    break;
             }
         }
-        if (db.getDuplicate(newBook.getTitle(), newBook.getAuthor().getName(), newBook.getPublisher(), newBook.getPages()) == null) {
-            db.addNewBook(newBook.getTitle(), newBook.getAuthor().getName(), newBook.getPublisher(), newBook.getCategory().getName(),
-                    newBook.getDescription(), newBook.getCopies(), newBook.getLentTo(),
-                    newBook.getPublishedDate(), newBook.getPages(), newBook.isDigital(), newBook.isLent(), newBook.isRead(), "");
+
+        if (existing != null) {
+            db.updateBook(book.getId(), book.getTitle(), book.getAuthor().getName(), book.getCategory().getName(),
+                    book.getDescription(), String.valueOf(book.getCopies()), book.getLentTo(), book.getPublisher(),
+                    book.getPublishedDate(), book.getPages(), book.isDigital(), book.isLent(), book.isRead(),
+                    book.getImagePath());
+            return true;
+        }
+
+        db.addNewBook(book.getTitle(), book.getAuthor().getName(), book.getPublisher(), book.getCategory().getName(),
+                book.getDescription(), book.getCopies(), book.getLentTo(),
+                book.getPublishedDate(), book.getPages(), book.isDigital(), book.isLent(), book.isRead(), "");
+        return false;
+    }
+
+    private static String valueOrEmpty(String value) {
+        return value == null ? "" : value;
+    }
+
+    private static int parseIntOr(String value, int fallback) {
+        if (value == null || value.trim().isEmpty()) {
+            return fallback;
+        }
+        try {
+            return Integer.parseInt(value.trim());
+        } catch (NumberFormatException e) {
+            return fallback;
         }
     }
 

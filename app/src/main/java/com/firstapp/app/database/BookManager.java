@@ -224,6 +224,30 @@ public class BookManager {
         return book;
     }
 
+    /**
+     * Finds a book with the same title, author, category and publisher. NULL and empty values
+     * are treated as equal, so a book saved with a missing publisher still matches an empty one.
+     */
+    public Book findBook(SQLiteDatabase db, String title, String author, String category, String publisher) {
+        String selection = "IFNULL(" + TITLE_COL + ", '') = ? AND IFNULL(" + AUTHOR_COL + ", '') = ? AND IFNULL("
+                + CATEGORY_COL + ", '') = ? AND IFNULL(" + PUBLISHER_COL + ", '') = ?";
+        String[] selectionArgs = {nullToEmpty(title), nullToEmpty(author), nullToEmpty(category), nullToEmpty(publisher)};
+
+        Book book = null;
+        Cursor cursor = db.query(TABLE_NAME, COLUMNS, selection, selectionArgs, null, null, ID_COL, "1");
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                book = createBookFromCursor(cursor);
+            }
+            cursor.close();
+        }
+        return book;
+    }
+
+    private static String nullToEmpty(String value) {
+        return value == null ? "" : value;
+    }
+
     public ArrayList<String> getAuthors(SQLiteDatabase db) {
         ArrayList<String> authorsList = new ArrayList<>();
         String query = "SELECT DISTINCT " + AUTHOR_COL + " FROM " + TABLE_NAME + " order by " + AUTHOR_COL;
